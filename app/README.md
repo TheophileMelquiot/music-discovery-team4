@@ -1,10 +1,10 @@
-# Onde B
+# CrateHop
 
-Onde B is a web app for exploring **1,000 tracks**, playing 30-second previews, and saving favorites. The pilot is designed for up to 15 people in France, with a €0 budget and no music account to connect. [Pilot scope](../docs/project/web-application-plan.md)
+CrateHop is a web app for exploring **1,000 tracks**, playing 30-second previews, and saving favorites. The pilot is designed for up to 15 people in France, with a €0 budget and no music account to connect. [Pilot scope](../docs/project/web-application-plan.md)
 
 ## Run the app
 
-From the repository root, use PHP 8.1+ with the `pdo_sqlite` extension enabled to run the local app with accounts. Run the first command once per tester and give each person the access code shown in the terminal. The last command starts the local server. Ctrl+C stops it. [Open Onde B](http://127.0.0.1:8000)
+From the repository root, use PHP 8.1+ with the `pdo_sqlite` extension enabled to run the local app with accounts. Run the first command once per tester and give each person the access code shown in the terminal. The last command starts the local server. Ctrl+C stops it. [Open CrateHop](http://127.0.0.1:8000)
 
 ```powershell
 php app/accounts.php create

@@ -6,7 +6,7 @@ const { chromium, devices } = require("playwright");
 const { catalogue, pickNext } = require("../public/discovery.js");
 
 const files = new Set(["/", "/index.html", "/app.js", "/catalogue.js", "/discovery.js", "/style.css",
-  "/onde-b.svg", "/fonts/space-grotesk-latin.woff2"]);
+  "/cratehop.png", "/fonts/space-grotesk-latin.woff2"]);
 const base = process.env.APP_URL || "https://music-discovery.test/";
 const origin = new URL(base).origin;
 const deezer = "https://widget.deezer.com";
@@ -39,12 +39,16 @@ async function checkWidget(page, track, { auto = true, theme = "dark", ready = t
 async function checkFirstScreen(page) {
   const layout = await page.evaluate(() => {
     const navigationTop = document.querySelector(".navigation").getBoundingClientRect().top;
+    const brandRight = document.querySelector(".brand").getBoundingClientRect().right;
+    const preferencesLeft = document.querySelector(".preferences").getBoundingClientRect().left;
     const essential = [...document.querySelectorAll("#artwork, #title, #artist, #show-player, .reaction")];
     return {
       bottom: Math.min(navigationTop, window.visualViewport.height),
+      brandFits: brandRight <= preferencesLeft,
       elements: essential.map(element => [element.id, element.getBoundingClientRect().bottom])
     };
   });
+  assert.ok(layout.brandFits, "The header logo and name overlap the account controls.");
   for (const [id, bottom] of layout.elements) assert.ok(bottom <= layout.bottom, `${id} falls below the first screen (${bottom} > ${layout.bottom}).`);
 }
 
@@ -94,6 +98,10 @@ async function checkPlayback() {
     page.on("pageerror", error => errors.push(error.message));
     await page.goto(base);
     assert.equal(await page.locator("html").getAttribute("lang"), "en");
+    assert.equal(await page.title(), "CrateHop · Music discovery");
+    assert.equal(await page.locator(".brand").innerText(), "CrateHop");
+    assert.equal(await page.locator('link[rel="icon"]').getAttribute("href"), "cratehop.png");
+    await page.waitForFunction(() => document.querySelector(".brand-icon").naturalWidth === 96);
     const history = [];
     const votes = {};
     let slot = 0;
