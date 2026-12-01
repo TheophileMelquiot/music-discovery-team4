@@ -1,0 +1,172 @@
+{
+  "checkedAt": "2026-12-01T14:39:28+00:00",
+  "target": 1000,
+  "validated": 1000,
+  "legacy": 24,
+  "albums": 173,
+  "albumSeeds": 198,
+  "genres": {
+    "Electronic": 142,
+    "Pop": 170,
+    "Rock": 150,
+    "Instrumental": 77,
+    "Hip-hop": 134,
+    "Soul": 90,
+    "Jazz": 86,
+    "World music": 151
+  },
+  "artists": 179,
+  "withIsrc": 1000,
+  "bpm": {
+    "AcousticBrainz": 6,
+    "Deezer": 463,
+    "absent": 528,
+    "librosa (audio CC BY 4.0)": 3
+  },
+  "rhythm": {
+    "AcousticBrainz": 16,
+    "absent": 981,
+    "librosa (audio CC BY 4.0)": 3
+  },
+  "rejectedCount": 1,
+  "reviewCount": 26,
+  "rejected": [
+    {
+      "deezerId": 1209489412,
+      "title": "Monde Nouveau",
+      "reason": "recording already included"
+    }
+  ],
+  "review": [
+    {
+      "artist": "Justice",
+      "album": "Cross",
+      "reason": "album not found or edition unavailable"
+    },
+    {
+      "artist": "Cassius",
+      "album": "1999",
+      "reason": "album not found or edition unavailable"
+    },
+    {
+      "artist": "NTM",
+      "album": "Suprême NTM",
+      "reason": "album not found or edition unavailable"
+    },
+    {
+      "artist": "Art Blakey & The Jazz Messengers",
+      "album": "Moanin'",
+      "reason": "album not found or edition unavailable"
+    },
+    {
+      "artist": "Max Richter",
+      "album": "The Blue Notebooks",
+      "reason": "album not found or edition unavailable"
+    },
+    {
+      "artist": "Brian Eno",
+      "album": "Ambient 1: Music for Airports",
+      "reason": "album not found or edition unavailable"
+    },
+    {
+      "artist": "Disclosure",
+      "album": "Settle",
+      "reason": "album not found or edition unavailable"
+    },
+    {
+      "artist": "Kankyo Ongaku",
+      "album": "Kankyō Ongaku",
+      "reason": "album not found or edition unavailable"
+    },
+    {
+      "artist": "Joe Hisaishi",
+      "album": "Spirited Away",
+      "reason": "album not found or edition unavailable"
+    },
+    {
+      "artist": "Avalon Emerson",
+      "album": "& the Charm",
+      "reason": "album not found or edition unavailable"
+    },
+    {
+      "artist": "Aretha Franklin",
+      "album": "Lady Soul",
+      "reason": "album not found or edition unavailable"
+    },
+    {
+      "artist": "Hans Zimmer",
+      "album": "Interstellar",
+      "reason": "album not found or edition unavailable"
+    },
+    {
+      "artist": "The Weeknd",
+      "album": "House Of Balloons",
+      "reason": "album not found or edition unavailable"
+    },
+    {
+      "artist": "Alexandre Desplat",
+      "album": "The Grand Budapest Hotel",
+      "reason": "album not found or edition unavailable"
+    },
+    {
+      "artist": "Fred again..",
+      "album": "Actual Life 3",
+      "reason": "album not found or edition unavailable"
+    },
+    {
+      "artist": "Joy Division",
+      "album": "Unknown Pleasures",
+      "reason": "album not found or edition unavailable"
+    },
+    {
+      "artist": "The Cure",
+      "album": "Disintegration",
+      "reason": "album not found or edition unavailable"
+    },
+    {
+      "artist": "Bill Evans Trio",
+      "album": "Waltz for Debby",
+      "reason": "album not found or edition unavailable"
+    },
+    {
+      "artist": "Jill Scott",
+      "album": "Who Is Jill Scott?",
+      "reason": "album not found or edition unavailable"
+    },
+    {
+      "artist": "Nicholas Britell",
+      "album": "Moonlight",
+      "reason": "album not found or edition unavailable"
+    },
+    {
+      "artist": "Papa Wemba",
+      "album": "Emotion",
+      "reason": "album not found or edition unavailable"
+    },
+    {
+      "artist": "Thievery Corporation",
+      "album": "The Mirror Conspiracy",
+      "reason": "album not found or edition unavailable"
+    },
+    {
+      "artist": "Nirvana",
+      "album": "Nevermind",
+      "reason": "album not found or edition unavailable"
+    },
+    {
+      "artist": "Alice In Chains",
+      "album": "Dirt",
+      "reason": "album not found or edition unavailable"
+    },
+    {
+      "artist": "The Beatles",
+      "album": "Abbey Road",
+      "reason": "album not found or edition unavailable"
+    },
+    {
+      "deezerId": 1133394242,
+      "title": "The Girl From Ipanema",
+      "reason": "title, artist, and version already encountered"
+    }
+  ]
+}

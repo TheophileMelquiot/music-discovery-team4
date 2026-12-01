@@ -1,0 +1,199 @@
+# Genre | Subgenre | Dominant mood | Artist | Album
+Electronic | French touch | Danceable | Daft Punk | Discovery
+Electronic | French touch | Energetic | Justice | Cross
+Electronic | French touch | Danceable | Cassius | 1999
+Electronic | French touch | Danceable | Étienne de Crécy | Super Discount
+Electronic | French touch | Danceable | Breakbot | By Your Side
+Electronic | French touch | Danceable | L'Impératrice | Tako Tsubo
+Electronic | House | Danceable | Disclosure | Settle
+Electronic | House | Danceable | DJ Koze | Knock Knock
+Electronic | House | Danceable | Peggy Gou | I Hear You
+Electronic | House | Danceable | Avalon Emerson | & the Charm
+Electronic | UK garage | Danceable | Jamie xx | In Colour
+Electronic | UK garage | Dark | Burial | Untrue
+Electronic | UK garage | Melancholic | Fred again.. | Actual Life 3
+Electronic | Synthwave | Dark | Kavinsky | OutRun
+Electronic | Synthwave | Energetic | Carpenter Brut | Leather Teeth
+Electronic | Synthwave | Melancholic | Com Truise | Galactic Melt
+Electronic | Downtempo | Calm | Air | Moon Safari
+Electronic | Downtempo | Dark | Massive Attack | Mezzanine
+Electronic | Downtempo | Melancholic | Portishead | Dummy
+Electronic | Downtempo | Calm | Bonobo | Migration
+Electronic | Downtempo | Warm | Thievery Corporation | The Mirror Conspiracy
+Electronic | IDM | Calm | Boards of Canada | Music Has the Right to Children
+Electronic | IDM | Melancholic | Aphex Twin | Selected Ambient Works 85-92
+Electronic | IDM | Dark | Autechre | Tri Repetae
+Electronic | Bass music | Energetic | The Chemical Brothers | Dig Your Own Hole
+Electronic | Bass music | Energetic | The Prodigy | The Fat of the Land
+Electronic | Bass music | Danceable | Nia Archives | Silence Is Loud
+Pop | French-language pop | Danceable | Angèle | Nonante-Cinq
+Pop | French-language pop | Energetic | Stromae | Multitude
+Pop | French-language pop | Danceable | Clara Luciani | Cœur
+Pop | French-language pop | Melancholic | Christine and the Queens | Chaleur humaine
+Pop | French-language pop | Danceable | Yelle | Pop Up
+Pop | French-language pop | Warm | Juliette Armanet | Brûler le feu
+Pop | Chanson | Calm | Pomme | les failles
+Pop | Chanson | Melancholic | Barbara | Barbara chante Barbara
+Pop | Chanson | Warm | Françoise Hardy | La question
+Pop | Chanson | Melancholic | Feist | Metals
+Pop | Art pop | Danceable | Kate Bush | Hounds of Love
+Pop | Art pop | Dark | Björk | Homogenic
+Pop | Art pop | Melancholic | FKA twigs | MAGDALENE
+Pop | Art pop | Playful | Caroline Polachek | Desire, I Want To Turn Into You
+Pop | Art pop | Energetic | Rina Sawayama | SAWAYAMA
+Pop | Art pop | Melancholic | Rosalía | MOTOMAMI
+Pop | Synthpop | Danceable | Dua Lipa | Future Nostalgia
+Pop | Synthpop | Danceable | Robyn | Body Talk
+Pop | Synthpop | Melancholic | Carly Rae Jepsen | Emotion
+Pop | Synthpop | Danceable | Jessie Ware | What's Your Pleasure?
+Pop | Indie pop | Playful | Japanese Breakfast | Jubilee
+Pop | Indie pop | Melancholic | Alvvays | Blue Rev
+Pop | Indie pop | Calm | Clairo | Charm
+Pop | Indie pop | Warm | Men I Trust | Oncle Jazz
+Pop | Indie pop | Melancholic | The Marías | Submarine
+Pop | Indie pop | Calm | Liana Flores | Flower of the soul
+Rock | Indie rock | Energetic | Phoenix | Wolfgang Amadeus Phoenix
+Rock | Indie rock | Playful | The Strokes | Is This It
+Rock | Indie rock | Playful | Wet Leg | Wet Leg
+Rock | Indie rock | Melancholic | The National | Boxer
+Rock | Indie rock | Energetic | The Last Dinner Party | Prelude to Ecstasy
+Rock | Indie rock | Warm | Big Thief | Dragon New Warm Mountain I Believe In You
+Rock | Indie rock | Dark | Arctic Monkeys | AM
+Rock | Indie rock | Melancholic | Fontaines D.C. | Romance
+Rock | Art rock | Melancholic | Radiohead | In Rainbows
+Rock | Art rock | Danceable | Talking Heads | Remain in Light
+Rock | Art rock | Calm | Black Country, New Road | Ants From Up There
+Rock | Art rock | Melancholic | Feu! Chatterton | Palais d'argile
+Rock | Post-punk | Dark | Joy Division | Unknown Pleasures
+Rock | Post-punk | Dark | The Cure | Disintegration
+Rock | Post-punk | Energetic | IDLES | Joy as an Act of Resistance
+Rock | Post-punk | Danceable | LCD Soundsystem | Sound of Silver
+Rock | Shoegaze | Melancholic | Slowdive | Souvlaki
+Rock | Shoegaze | Energetic | My Bloody Valentine | Loveless
+Rock | Shoegaze | Dark | DIIV | Deceiver
+Rock | Psychedelic | Danceable | Tame Impala | Currents
+Rock | Psychedelic | Energetic | King Gizzard & The Lizard Wizard | Nonagon Infinity
+Rock | Psychedelic | Warm | Khruangbin | Con Todo El Mundo
+Rock | Psychedelic | Melancholic | Mdou Moctar | Afrique Victime
+Rock | Grunge | Energetic | Nirvana | Nevermind
+Rock | Grunge | Dark | Alice In Chains | Dirt
+Rock | Metal | Energetic | Deftones | White Pony
+Rock | Metal | Energetic | Gojira | From Mars to Sirius
+Rock | Classic rock | Energetic | Fleetwood Mac | Rumours
+Rock | Classic rock | Danceable | David Bowie | Let's Dance
+Hip-hop | French rap | Dark | IAM | L'école du micro d'argent
+Hip-hop | French rap | Melancholic | MC Solaar | Qui sème le vent récolte le tempo
+Hip-hop | French rap | Energetic | NTM | Suprême NTM
+Hip-hop | French rap | Melancholic | Orelsan | La fête est finie
+Hip-hop | French rap | Dark | PNL | Deux frères
+Hip-hop | Alternative rap | Energetic | Little Simz | Sometimes I Might Be Introvert
+Hip-hop | French rap | Danceable | Luidji | Saison 00
+Hip-hop | French rap | Dark | SCH | JVLIVS
+Hip-hop | Boom bap | Warm | A Tribe Called Quest | The Low End Theory
+Hip-hop | Boom bap | Dark | Nas | Illmatic
+Hip-hop | Boom bap | Energetic | Wu-Tang Clan | Enter the Wu-Tang (36 Chambers)
+Hip-hop | Alternative rap | Melancholic | Kendrick Lamar | good kid, m.A.A.d city
+Hip-hop | Alternative rap | Warm | Little Simz | Grey Area
+Hip-hop | Alternative rap | Warm | Tyler, The Creator | Flower Boy
+Hip-hop | Alternative rap | Playful | Outkast | Aquemini
+Hip-hop | Alternative rap | Calm | Noname | Room 25
+Hip-hop | Alternative rap | Energetic | clipping. | Visions of Bodies Being Burned
+Hip-hop | Instrumental hip-hop | Calm | J Dilla | Donuts
+Hip-hop | Instrumental hip-hop | Melancholic | Nujabes | Modal Soul
+Hip-hop | Instrumental hip-hop | Dark | DJ Shadow | Endtroducing
+Soul | Neo-soul | Warm | Erykah Badu | Baduizm
+Soul | Neo-soul | Warm | D'Angelo | Voodoo
+Soul | Neo-soul | Calm | Solange | A Seat at the Table
+Soul | Neo-soul | Melancholic | Cleo Sol | Mother
+Soul | Neo-soul | Warm | Hiatus Kaiyote | Choose Your Weapon
+Soul | Neo-soul | Calm | Lianne La Havas | Lianne La Havas
+Soul | Classic soul | Warm | Marvin Gaye | What's Going On
+Soul | Classic soul | Danceable | Stevie Wonder | Innervisions
+Soul | Classic soul | Melancholic | Nina Simone | I Put a Spell on You
+Soul | Classic soul | Warm | Aretha Franklin | Lady Soul
+Soul | Alternative R&B | Melancholic | Frank Ocean | Blonde
+Soul | Alternative R&B | Dark | The Weeknd | House Of Balloons
+Soul | Alternative R&B | Danceable | Kelela | Take Me Apart
+Soul | Alternative R&B | Calm | SZA | Ctrl
+Jazz | Modal jazz | Calm | Miles Davis | Kind of Blue
+Jazz | Modal jazz | Melancholic | John Coltrane | Blue Train
+Jazz | Hard bop | Playful | Art Blakey & The Jazz Messengers | Moanin'
+Jazz | Hard bop | Warm | Horace Silver | Song for My Father
+Jazz | Vocal jazz | Calm | Chet Baker | Chet Baker Sings
+Jazz | Vocal jazz | Warm | Ella Fitzgerald | Ella and Louis
+Jazz | Contemporary jazz | Calm | GoGo Penguin | A Humdrum Star
+Jazz | Contemporary jazz | Energetic | Sons Of Kemet | Your Queen Is a Reptile
+Jazz | Contemporary jazz | Warm | Nubya Garcia | Source
+Jazz | Contemporary jazz | Calm | Yussef Dayes | Black Classical Music
+Jazz | Fusion | Danceable | Herbie Hancock | Head Hunters
+Jazz | Fusion | Energetic | Weather Report | Heavy Weather
+Jazz | Fusion | Danceable | BADBADNOTGOOD | IV
+Instrumental | Neoclassical | Calm | Ólafur Arnalds | re:member
+Instrumental | Neoclassical | Calm | Nils Frahm | Spaces
+Instrumental | Neoclassical | Melancholic | Max Richter | The Blue Notebooks
+Instrumental | Neoclassical | Calm | Hania Rani | Esja
+Instrumental | Neoclassical | Melancholic | A Winged Victory for the Sullen | A Winged Victory for the Sullen
+Instrumental | Ambient | Calm | Brian Eno | Ambient 1: Music for Airports
+Instrumental | Ambient | Calm | Hiroshi Yoshimura | GREEN
+Instrumental | Ambient | Calm | Kankyo Ongaku | Kankyō Ongaku
+Instrumental | Film music | Melancholic | Joe Hisaishi | Spirited Away
+Instrumental | Film music | Dark | Trent Reznor and Atticus Ross | The Social Network
+Instrumental | Film music | Energetic | Hans Zimmer | Interstellar
+Instrumental | Film music | Melancholic | Alexandre Desplat | The Grand Budapest Hotel
+Instrumental | Post-rock | Dark | Mogwai | Mr Beast
+Instrumental | Post-rock | Melancholic | Explosions In The Sky | The Earth Is Not a Cold Dead Place
+Instrumental | Post-rock | Melancholic | Sigur Rós | Takk...
+World music | Afrobeat | Danceable | Fela Kuti | Zombie
+World music | Afrobeat | Energetic | Antibalas | Security
+World music | Afropop | Danceable | Burna Boy | African Giant
+World music | Afropop | Danceable | Tems | Born In The Wild
+World music | Afropop | Danceable | Wizkid | Made In Lagos
+World music | Afro-folk | Warm | Ali Farka Touré | Talking Timbuktu
+World music | Afro-folk | Calm | Fatoumata Diawara | Fatou
+World music | Afro-folk | Warm | Tinariwen | Aman Iman
+World music | Bossa nova | Calm | João Gilberto | Chega de Saudade
+World music | Bossa nova | Warm | Stan Getz | Getz/Gilberto
+World music | MPB | Warm | Jorge Ben Jor | África Brasil
+World music | MPB | Danceable | Gal Costa | Gal Costa
+World music | Salsa | Danceable | Rubén Blades | Buscando América
+World music | Salsa | Danceable | Willie Colón | Cosa Nuestra
+World music | Reggaeton | Danceable | Bad Bunny | Un Verano Sin Ti
+World music | Reggaeton | Danceable | Tainy | DATA
+World music | Reggae | Warm | Bob Marley & The Wailers | Exodus
+World music | Reggae | Danceable | Toots & The Maytals | Funky Kingston
+World music | Soukous | Danceable | Papa Wemba | Emotion
+World music | Folk | Calm | Nick Drake | Pink Moon
+World music | Folk | Melancholic | Sufjan Stevens | Carrie & Lowell
+World music | Folk | Warm | Joni Mitchell | Blue
+World music | Folk | Calm | Ichiko Aoba | Windswept Adan
+Jazz | Modal jazz | Melancholic | Bill Evans Trio | Waltz for Debby
+Jazz | Fusion | Danceable | Donald Byrd | Places And Spaces
+Jazz | Contemporary jazz | Calm | Portico Quartet | Knee-Deep in the North Sea
+Jazz | Hard bop | Energetic | Charles Mingus | Mingus Ah Um
+Soul | Classic soul | Energetic | Otis Redding | Otis Blue
+Soul | Neo-soul | Warm | Maxwell | Maxwell's Urban Hang Suite
+Soul | Alternative R&B | Calm | Blood Orange | Negro Swan
+Soul | Neo-soul | Warm | Jill Scott | Who Is Jill Scott?
+Hip-hop | French rap | Energetic | La Rumeur | L'Ombre sur la mesure
+Hip-hop | French rap | Melancholic | Disiz | L'Amour
+Hip-hop | Boom bap | Dark | Mobb Deep | The Infamous
+Hip-hop | Alternative rap | Energetic | Missy Elliott | Supa Dupa Fly
+Instrumental | Neoclassical | Calm | Yann Tiersen | EUSA
+Instrumental | Ambient | Calm | Ryuichi Sakamoto | async
+Instrumental | Ambient | Melancholic | Tim Hecker | Ravedeath, 1972
+Instrumental | Film music | Warm | Nicholas Britell | Moonlight
+World music | MPB | Warm | Milton Nascimento | Clube Da Esquina
+World music | MPB | Playful | Os Mutantes | Os Mutantes
+World music | Salsa | Danceable | Héctor Lavoe | Comedia
+World music | Reggae | Dark | Black Uhuru | Red
+World music | Folk | Melancholic | Adrianne Lenker | songs
+Electronic | House | Danceable | Mr. Fingers | Introduction
+Electronic | House | Danceable | Daft Punk | Homework
+Electronic | UK garage | Danceable | Bicep | Isles
+Electronic | Downtempo | Calm | Zero 7 | Simple Things
+Pop | French-language pop | Warm | Mylène Farmer | Ainsi soit je...
+Pop | Art pop | Danceable | Charli xcx | BRAT
+Pop | Indie pop | Calm | Elliott Smith | Either/Or
+Rock | Indie rock | Energetic | Pavement | Crooked Rain, Crooked Rain
+Rock | Psychedelic | Energetic | Unknown Mortal Orchestra | Multi-Love
+Rock | Classic rock | Playful | The Beatles | Abbey Road
