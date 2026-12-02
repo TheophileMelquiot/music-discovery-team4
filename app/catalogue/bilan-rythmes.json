@@ -1,0 +1,19 @@
+{
+  "sample": 50,
+  "musicBrainzMatches": 26,
+  "archive": {
+    "MusicBrainz HTTP 503": 13,
+    "uncertain MusicBrainz version or duration": 3,
+    "ambiguous or missing MusicBrainz ISRC": 8,
+    "AcousticBrainz data validated": 16,
+    "AcousticBrainz descriptors missing": 6,
+    "unstable AcousticBrainz beat": 3,
+    "uncertain AcousticBrainz duration": 1
+  },
+  "localAudio": {
+    "Monkeys Spinning Monkeys": "local file tempogram validated",
+    "Childhood": "local file tempogram validated",
+    "Sneaky Snitch": "local file tempogram validated",
+    "Signal to Noise": "unstable beat in local file"
+  }
+}

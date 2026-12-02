@@ -1,0 +1,161 @@
+{
+  "checkedAt": "2026-12-01T14:39:27+00:00",
+  "target": 50,
+  "validated": 50,
+  "legacy": 24,
+  "albums": 173,
+  "albumSeeds": 198,
+  "genres": {
+    "Electronic": 8,
+    "Pop": 11,
+    "Rock": 8,
+    "Instrumental": 9,
+    "Hip-hop": 3,
+    "Soul": 4,
+    "Jazz": 3,
+    "World music": 4
+  },
+  "artists": 41,
+  "withIsrc": 50,
+  "bpm": {
+    "AcousticBrainz": 6,
+    "Deezer": 26,
+    "absent": 15,
+    "librosa (audio CC BY 4.0)": 3
+  },
+  "rhythm": {
+    "AcousticBrainz": 16,
+    "absent": 31,
+    "librosa (audio CC BY 4.0)": 3
+  },
+  "rejectedCount": 0,
+  "reviewCount": 25,
+  "rejected": [],
+  "review": [
+    {
+      "artist": "Justice",
+      "album": "Cross",
+      "reason": "album not found or edition unavailable"
+    },
+    {
+      "artist": "Cassius",
+      "album": "1999",
+      "reason": "album not found or edition unavailable"
+    },
+    {
+      "artist": "NTM",
+      "album": "Suprême NTM",
+      "reason": "album not found or edition unavailable"
+    },
+    {
+      "artist": "Art Blakey & The Jazz Messengers",
+      "album": "Moanin'",
+      "reason": "album not found or edition unavailable"
+    },
+    {
+      "artist": "Max Richter",
+      "album": "The Blue Notebooks",
+      "reason": "album not found or edition unavailable"
+    },
+    {
+      "artist": "Brian Eno",
+      "album": "Ambient 1: Music for Airports",
+      "reason": "album not found or edition unavailable"
+    },
+    {
+      "artist": "Disclosure",
+      "album": "Settle",
+      "reason": "album not found or edition unavailable"
+    },
+    {
+      "artist": "Kankyo Ongaku",
+      "album": "Kankyō Ongaku",
+      "reason": "album not found or edition unavailable"
+    },
+    {
+      "artist": "Joe Hisaishi",
+      "album": "Spirited Away",
+      "reason": "album not found or edition unavailable"
+    },
+    {
+      "artist": "Avalon Emerson",
+      "album": "& the Charm",
+      "reason": "album not found or edition unavailable"
+    },
+    {
+      "artist": "Aretha Franklin",
+      "album": "Lady Soul",
+      "reason": "album not found or edition unavailable"
+    },
+    {
+      "artist": "Hans Zimmer",
+      "album": "Interstellar",
+      "reason": "album not found or edition unavailable"
+    },
+    {
+      "artist": "The Weeknd",
+      "album": "House Of Balloons",
+      "reason": "album not found or edition unavailable"
+    },
+    {
+      "artist": "Alexandre Desplat",
+      "album": "The Grand Budapest Hotel",
+      "reason": "album not found or edition unavailable"
+    },
+    {
+      "artist": "Fred again..",
+      "album": "Actual Life 3",
+      "reason": "album not found or edition unavailable"
+    },
+    {
+      "artist": "Joy Division",
+      "album": "Unknown Pleasures",
+      "reason": "album not found or edition unavailable"
+    },
+    {
+      "artist": "The Cure",
+      "album": "Disintegration",
+      "reason": "album not found or edition unavailable"
+    },
+    {
+      "artist": "Bill Evans Trio",
+      "album": "Waltz for Debby",
+      "reason": "album not found or edition unavailable"
+    },
+    {
+      "artist": "Jill Scott",
+      "album": "Who Is Jill Scott?",
+      "reason": "album not found or edition unavailable"
+    },
+    {
+      "artist": "Nicholas Britell",
+      "album": "Moonlight",
+      "reason": "album not found or edition unavailable"
+    },
+    {
+      "artist": "Papa Wemba",
+      "album": "Emotion",
+      "reason": "album not found or edition unavailable"
+    },
+    {
+      "artist": "Thievery Corporation",
+      "album": "The Mirror Conspiracy",
+      "reason": "album not found or edition unavailable"
+    },
+    {
+      "artist": "Nirvana",
+      "album": "Nevermind",
+      "reason": "album not found or edition unavailable"
+    },
+    {
+      "artist": "Alice In Chains",
+      "album": "Dirt",
+      "reason": "album not found or edition unavailable"
+    },
+    {
+      "artist": "The Beatles",
+      "album": "Abbey Road",
+      "reason": "album not found or edition unavailable"
+    }
+  ]
+}

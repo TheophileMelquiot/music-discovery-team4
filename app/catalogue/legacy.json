@@ -1,0 +1,242 @@
+[
+  {
+    "id": "one-more-time",
+    "deezerId": 3135553,
+    "title": "One More Time",
+    "artist": "Daft Punk",
+    "genre": "Electronic",
+    "mood": "Danceable",
+    "intro": "A filtered disco loop and a processed vocal build the energy.",
+    "subgenre": "French touch"
+  },
+  {
+    "id": "dance",
+    "deezerId": 10284909,
+    "title": "D.A.N.C.E.",
+    "artist": "Justice",
+    "genre": "Electronic",
+    "mood": "Danceable",
+    "intro": "A disco bassline and a children’s choir drive the track.",
+    "subgenre": "French touch"
+  },
+  {
+    "id": "nightcall",
+    "deezerId": 64920072,
+    "title": "Nightcall",
+    "artist": "Kavinsky",
+    "genre": "Electronic",
+    "mood": "Dark",
+    "intro": "Nocturnal synths surround a low, distorted voice.",
+    "subgenre": "Synthwave"
+  },
+  {
+    "id": "la-femme-dargent",
+    "deezerId": 3148103,
+    "title": "La femme d’argent",
+    "artist": "Air",
+    "genre": "Electronic",
+    "mood": "Calm",
+    "intro": "The bass plays a fluid pattern beneath the keys.",
+    "subgenre": "Downtempo"
+  },
+  {
+    "id": "veridis-quo",
+    "deezerId": 3135563,
+    "title": "Veridis Quo",
+    "artist": "Daft Punk",
+    "genre": "Electronic",
+    "mood": "Melancholic",
+    "intro": "A keyboard figure repeats over a subtle pulse.",
+    "subgenre": "French touch"
+  },
+  {
+    "id": "agitations-tropicales",
+    "deezerId": 141639847,
+    "title": "Agitations tropicales",
+    "artist": "L’Impératrice",
+    "genre": "Electronic",
+    "mood": "Danceable",
+    "intro": "Bass and keys set up a light disco groove.",
+    "subgenre": "French touch"
+  },
+  {
+    "id": "alors-on-danse",
+    "deezerId": 6297555,
+    "title": "Alors on danse (Radio Edit)",
+    "artist": "Stromae",
+    "genre": "Pop",
+    "mood": "Danceable",
+    "intro": "An insistent synth pattern accompanies lyrics about everyday worries.",
+    "subgenre": "French-language pop"
+  },
+  {
+    "id": "bruxelles-je-taime",
+    "deezerId": 1573406502,
+    "title": "Bruxelles je t’aime",
+    "artist": "Angèle",
+    "genre": "Pop",
+    "mood": "Danceable",
+    "intro": "A love letter to Brussels set to a pop beat.",
+    "subgenre": "French-language pop"
+  },
+  {
+    "id": "corps",
+    "deezerId": 770961742,
+    "title": "Corps",
+    "artist": "Yseult",
+    "genre": "Pop",
+    "mood": "Melancholic",
+    "intro": "The piano leaves room for a voice that shifts in intensity.",
+    "subgenre": "Chanson"
+  },
+  {
+    "id": "on-brulera",
+    "deezerId": 412534502,
+    "title": "On brûlera",
+    "artist": "Pomme",
+    "genre": "Pop",
+    "mood": "Calm",
+    "intro": "A close vocal and a light arrangement give the song its intimacy.",
+    "subgenre": "Chanson"
+  },
+  {
+    "id": "la-grenade",
+    "deezerId": 471973842,
+    "title": "La grenade",
+    "artist": "Clara Luciani",
+    "genre": "Pop",
+    "mood": "Danceable",
+    "intro": "A tense bassline supports a measured vocal.",
+    "subgenre": "French-language pop"
+  },
+  {
+    "id": "saint-claude",
+    "deezerId": 441137162,
+    "title": "Saint Claude (Version française)",
+    "artist": "Christine and the Queens",
+    "genre": "Pop",
+    "mood": "Melancholic",
+    "intro": "Restrained synths frame an almost spoken vocal.",
+    "subgenre": "French-language pop"
+  },
+  {
+    "id": "lisztomania",
+    "deezerId": 3026048701,
+    "title": "Lisztomania",
+    "artist": "Phoenix",
+    "genre": "Rock",
+    "mood": "Energetic",
+    "intro": "Bright guitars and lively drums give the track its momentum.",
+    "subgenre": "Indie rock"
+  },
+  {
+    "id": "do-i-wanna-know",
+    "deezerId": 70322130,
+    "title": "Do I Wanna Know?",
+    "artist": "Arctic Monkeys",
+    "genre": "Rock",
+    "mood": "Dark",
+    "intro": "A heavy guitar riff leaves wide gaps between drum hits.",
+    "subgenre": "Indie rock"
+  },
+  {
+    "id": "someday",
+    "deezerId": 957760,
+    "title": "Someday",
+    "artist": "The Strokes",
+    "genre": "Rock",
+    "mood": "Playful",
+    "intro": "Two guitars weave around a deliberately rough vocal.",
+    "subgenre": "Indie rock"
+  },
+  {
+    "id": "chaise-longue",
+    "deezerId": 1549197762,
+    "title": "Chaise Longue",
+    "artist": "Wet Leg",
+    "genre": "Rock",
+    "mood": "Playful",
+    "intro": "A deadpan vocal plays off a taut bassline and guitars.",
+    "subgenre": "Indie rock"
+  },
+  {
+    "id": "monde-nouveau",
+    "deezerId": 1208081282,
+    "title": "Monde Nouveau",
+    "artist": "Feu! Chatterton",
+    "genre": "Rock",
+    "mood": "Danceable",
+    "intro": "Arthur Teboul’s rhythmic delivery meets a pulsing synth.",
+    "subgenre": "Art rock"
+  },
+  {
+    "id": "nothing-matters",
+    "deezerId": 2636115962,
+    "title": "Nothing Matters",
+    "artist": "The Last Dinner Party",
+    "genre": "Rock",
+    "mood": "Energetic",
+    "intro": "Vocal harmonies and guitars give the song its scale.",
+    "subgenre": "Indie rock"
+  },
+  {
+    "id": "monkeys",
+    "deezerId": 2124184357,
+    "title": "Monkeys Spinning Monkeys",
+    "artist": "Kevin MacLeod",
+    "genre": "Instrumental",
+    "mood": "Playful",
+    "intro": "The strings hop along. Listen for the flute that answers them.",
+    "subgenre": "Film music"
+  },
+  {
+    "id": "childhood",
+    "deezerId": 624407292,
+    "title": "Childhood",
+    "artist": "Scott Buckley",
+    "genre": "Instrumental",
+    "mood": "Calm",
+    "intro": "A few piano notes open the track. The strings gradually join in.",
+    "subgenre": "Neoclassical"
+  },
+  {
+    "id": "sneaky",
+    "deezerId": 2124280777,
+    "title": "Sneaky Snitch",
+    "artist": "Kevin MacLeod",
+    "genre": "Instrumental",
+    "mood": "Playful",
+    "intro": "A short phrase repeats softly, as if the instruments were following one another.",
+    "subgenre": "Film music"
+  },
+  {
+    "id": "signal",
+    "deezerId": 929822672,
+    "title": "Signal to Noise",
+    "artist": "Scott Buckley",
+    "genre": "Instrumental",
+    "mood": "Dark",
+    "intro": "Cello and piano emerge from a synth bed that continues beneath their notes.",
+    "subgenre": "Neoclassical"
+  },
+  {
+    "id": "arrival-of-the-birds",
+    "deezerId": 3232329,
+    "title": "Arrival of the Birds",
+    "artist": "The Cinematic Orchestra",
+    "genre": "Instrumental",
+    "mood": "Melancholic",
+    "intro": "The strings gradually build around a few piano notes.",
+    "subgenre": "Film music"
+  },
+  {
+    "id": "near-light",
+    "deezerId": 625571952,
+    "title": "Near Light",
+    "artist": "Ólafur Arnalds",
+    "genre": "Instrumental",
+    "mood": "Calm",
+    "intro": "Piano and strings cross paths with a subtle electronic pulse.",
+    "subgenre": "Neoclassical"
+  }
+]

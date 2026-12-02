@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#11131b">
+  <meta name="description" content="Discover music one track at a time and save your favorites.">
+  <title>CrateHop · Music discovery</title>
+  <link rel="icon" href="cratehop.png" type="image/png" sizes="96x96">
+  <link rel="preconnect" href="https://widget.deezer.com">
+  <link rel="preconnect" href="https://cdn-assets.dzcdn.net" crossorigin>
+  <link rel="preconnect" href="https://cdnt-preview.dzcdn.net" crossorigin>
+  <link rel="preconnect" href="https://cdn-images.dzcdn.net">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="catalogue.js"></script>
+  <script defer src="discovery.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="icon-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5 5-2Z"/></symbol>
+    <symbol id="icon-heart" viewBox="0 0 24 24"><path d="M20.8 9.2c0 4.2-5.7 8.2-8.8 10.1-3.1-1.9-8.8-5.9-8.8-10.1A4.4 4.4 0 0 1 12 8.6a4.4 4.4 0 0 1 8.8.6Z"/></symbol>
+    <symbol id="icon-x" viewBox="0 0 24 24"><path d="m7 7 10 10M17 7 7 17"/></symbol>
+    <symbol id="icon-skip" viewBox="0 0 24 24"><path d="m6 6 8 6-8 6V6Zm11 0v12"/></symbol>
+    <symbol id="icon-phone" viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></symbol>
+    <symbol id="icon-screen" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M12 17v4m-4 0h8"/></symbol>
+    <symbol id="icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></symbol>
+    <symbol id="icon-moon" viewBox="0 0 24 24"><path d="M20 15.6A8.8 8.8 0 0 1 8.4 4 8.6 8.6 0 1 0 20 15.6Z"/></symbol>
+    <symbol id="icon-sound" viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3Zm13 0a4 4 0 0 1 0 6m2-8a7 7 0 0 1 0 10"/></symbol>
+    <symbol id="icon-mute" viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3Zm13 1 5 5m0-5-5 5"/></symbol>
+    <symbol id="icon-chevron" viewBox="0 0 24 24"><path d="m7 9 5 5 5-5"/></symbol>
+    <symbol id="icon-play" viewBox="0 0 24 24"><path d="m8 5 11 7-11 7V5Z"/></symbol>
+    <symbol id="icon-note" viewBox="0 0 24 24"><path d="M10 17V6l10-2v11M10 8l10-2"/><ellipse cx="7" cy="17" rx="3" ry="2"/><ellipse cx="17" cy="15" rx="3" ry="2"/></symbol>
+  </svg>
+  <div class="shell" id="shell">
+    <header class="topbar">
+      <div class="brand"><img class="brand-icon" src="cratehop.png" width="38" height="38" alt=""><span>Crate<span class="brand-accent">Hop</span></span></div>
+      <nav class="navigation" aria-label="Main navigation">
+        <button id="discover" aria-current="page"><svg><use href="#icon-compass"/></svg>Discover</button>
+        <button id="library"><svg><use href="#icon-heart"/></svg>Favorites <span id="count" hidden>0</span></button>
+      </nav>
+      <div class="preferences">
+        <button id="account" class="quiet icon-button" type="button" aria-haspopup="dialog" aria-controls="account-dialog" hidden>Sign in</button>
+        <button id="format" class="quiet icon-button" type="button" aria-pressed="false" title="Phone view"><svg><use href="#icon-phone"/></svg><span>Phone view</span></button>
+        <button id="theme" class="quiet icon-button" type="button" aria-label="Switch to light theme" title="Switch to light theme"><svg><use href="#icon-sun"/></svg></button>
+      </div>
+    </header>
+    <dialog id="account-dialog" aria-labelledby="account-title">
+      <div class="listening-header">
+        <h2 id="account-title">Sign in</h2>
+        <form method="dialog"><button class="quiet icon-button" type="submit" id="close-account" aria-label="Close account"><svg aria-hidden="true"><use href="#icon-x"/></svg></button></form>
+      </div>
+      <form id="account-login">
+        <label for="access-code">Personal access code</label>
+        <input id="access-code" type="password" maxlength="64" required aria-describedby="account-status">
+        <button class="primary" type="submit" id="sign-in">Sign in</button>
+      </form>
+      <div id="account-actions" hidden>
+        <button class="quiet" type="button" id="sign-out">Sign out</button>
+        <button class="quiet" type="button" id="retry-save" hidden>Retry saving</button>
+        <button class="quiet" type="button" id="reload-progress" hidden>Reload saved progress</button>
+      </div>
+      <section id="study-settings" aria-labelledby="study-title" hidden>
+        <h3 id="study-title">Discovery study</h3>
+        <p>Joining is optional. The team uses your study ID, tracks shown, reactions, and exploration changes to see how quickly people find music they like. You can leave and delete your study activity at any time. For questions, contact the team member who provided your access code.</p>
+        <button id="study-toggle" class="quiet" type="button">Join study</button>
+      </section>
+      <p id="account-status" role="status" hidden></p>
+    </dialog>
+    <dialog id="reset-dialog" aria-labelledby="reset-title" aria-describedby="reset-description">
+      <div class="listening-header"><h2 id="reset-title">Reset recommendations?</h2></div>
+      <p id="reset-description">This clears your CrateHop favorites, dislikes, and listening history, and resets your exploration level to Balanced.</p>
+      <form method="dialog" class="reset-actions">
+        <button class="quiet" type="submit" autofocus>Cancel</button>
+        <button class="primary" type="button" id="confirm-reset">Reset recommendations</button>
+      </form>
+    </dialog>
+    <main class="main">
+      <noscript>Enable JavaScript to browse tracks.</noscript>
+      <p id="account-alert" role="status" hidden></p>
+      <section id="feed" aria-label="Music discovery">
+        <article id="card" hidden>
+          <div class="deck">
+            <div class="deck-heading"><span>Album cover</span><span>Preview · 30 sec</span></div>
+            <div class="deck-well">
+              <figure class="artwork" id="artwork">
+                <img id="cover" alt="" decoding="async" fetchpriority="high">
+                <div class="cover-error" id="cover-error" hidden><svg><use href="#icon-note"/></svg><span>Cover unavailable</span></div>
+                <button type="button" class="cover-sound" id="sound" aria-pressed="false"><svg><use href="#icon-sound"/></svg><span>Turn on sound</span></button>
+              </figure>
+            </div>
+          </div>
+          <div class="details">
+            <div class="metadata">
+              <div id="tags" class="tags"></div>
+              <h1 id="title" tabindex="-1"></h1>
+              <div class="track-byline">
+                <p id="artist" class="artist"></p>
+                <div class="track-actions">
+                  <button id="show-player" class="track-action" type="button" aria-haspopup="dialog" aria-controls="audio-controls" aria-label="Open the Deezer player"><svg aria-hidden="true"><use href="#icon-play"/></svg>Deezer</button>
+                  <a id="add-spotify" class="track-action" target="_blank" rel="noopener noreferrer" title="Find this track in Spotify and save it there">Add to Spotify</a>
+                </div>
+              </div>
+              <p id="album" class="album"></p>
+            </div>
+            <dialog id="audio-controls" aria-labelledby="audio-title">
+              <div class="listening-header">
+                <h2 id="audio-title">Deezer preview <span>· 30 sec</span></h2>
+                <form method="dialog"><button class="quiet icon-button" type="submit" aria-label="Close player" autofocus><svg aria-hidden="true"><use href="#icon-x"/></svg></button></form>
+              </div>
+              <div id="player"></div>
+              <a id="open-deezer" target="_blank" rel="noopener noreferrer">Open in Deezer</a>
+            </dialog>
+            <div class="reactions" id="reactions" aria-label="Rate this track">
+              <button id="dislike" class="reaction"><svg><use href="#icon-x"/></svg><span>Not for me</span></button>
+              <button id="like" class="reaction primary"><svg><use href="#icon-heart"/></svg><span>Like</span></button>
+              <button id="skip" class="reaction"><svg><use href="#icon-skip"/></svg><span>Skip</span></button>
+            </div>
+            <button id="back" class="quiet back" hidden>Back to favorites</button>
+            <div id="explore" class="explore" hidden>
+              <div class="dial" id="dial">
+                <div class="dial-marks" aria-hidden="true">
+                  <i></i><i></i><i></i><i></i><i></i>
+                </div>
+                <div class="dial-cap" aria-hidden="true"></div>
+                <input id="level" type="range" min="0" max="4" step="1" value="2" aria-label="Exploration level" aria-describedby="level-help">
+              </div>
+              <div class="explore-readout">
+                <label for="level">Exploration</label>
+                <output id="level-name" for="level" aria-live="off"></output>
+                <p id="level-help"></p>
+              </div>
+            </div>
+          </div>
+        </article>
+        <div id="empty" class="empty" hidden>
+          <span class="empty-icon"><svg><use href="#icon-compass"/></svg></span>
+          <h1 tabindex="-1">You’ve reached the end.</h1>
+          <p id="end-note"></p>
+          <div class="empty-actions"><button id="restart" class="primary" hidden>Revisit skipped tracks</button><button id="open-library" class="quiet">View favorites</button></div>
+        </div>
+        <footer id="feed-footer" hidden><span id="catalogue-count"></span><span class="scroll-hint"><svg><use href="#icon-chevron"/></svg><span class="wheel-hint">Scroll for the next track</span><span class="touch-hint">Swipe up for the next track</span></span></footer>
+      </section>
+      <section id="saved" aria-labelledby="saved-title" hidden>
+        <h1 id="saved-title" tabindex="-1">Your favorites</h1>
+        <p id="saved-note"></p>
+        <button id="reset-recommendations" class="quiet" type="button" aria-haspopup="dialog" aria-controls="reset-dialog">Reset recommendations</button>
+        <div id="saved-empty" class="empty" hidden><span class="empty-icon"><svg><use href="#icon-heart"/></svg></span><p>Like a track to find it here.</p><button id="back-to-feed" class="primary">Discover</button></div>
+        <ul id="saved-list"></ul>
+      </section>
+      <p role="status" id="status" class="sr-only"></p>
+    </main>
+  </div>
+</body>
+</html>
