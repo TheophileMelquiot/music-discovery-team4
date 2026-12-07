@@ -204,7 +204,8 @@ def publish(tracks):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--target", type=int, default=1000)
+    parser.add_argument("--target", type=int, default=2500)
+    parser.add_argument("--extend", action="store_true", help="Keep the published tracks and validate only new additions.")
     parser.add_argument("--cache", type=Path, default=ROOT / ".deezer-cache.jsonl")
     parser.add_argument("--report", type=Path, default=ROOT / "bilan.json")
     args = parser.parse_args()
@@ -214,12 +215,29 @@ def main():
     rhythms = read_json(ROOT / "rythmes.json", {})
     if args.target < len(legacy):
         parser.error(f"--target must be at least {len(legacy)}")
-    api = API(args.cache)
     previous = read_published() if PUBLIC.exists() else []
     previous_ids = {row["deezerId"]: row["id"] for row in previous}
     previous_isrcs = {row["isrc"]: row["id"] for row in previous if row.get("isrc")}
-    tracks, rejected, review = [], [], []
-    ids, references, isrcs, names = set(), set(), set(), set()
+    if args.extend and not len(legacy) <= len(previous) <= args.target:
+        parser.error("--extend requires a published catalog no larger than the target.")
+    if args.extend and len(previous) == args.target:
+        print(f"The published catalog already contains {args.target} tracks.")
+        return 0
+    api = API(args.cache)
+    tracks = list(previous) if args.extend else []
+    reused = len(tracks)
+    rejected, review = [], []
+    ids = {row["id"] for row in tracks}
+    references = {row["deezerId"] for row in tracks}
+    isrcs = {row["isrc"] for row in tracks if row["isrc"]}
+
+    def recording_name(row):
+        title, version = row["title"], row["version"]
+        if version and title.endswith(version):
+            title = title[:-len(version)].rstrip(" ([")
+        return (normalize(row["artist"]), normalize(title), normalize(version or ""))
+
+    names = {recording_name(row) for row in tracks}
 
     def add(candidate, result):
         deezer_id, seed, expected = candidate
@@ -231,11 +249,7 @@ def main():
         row["id"] = seed.get("id") or previous_ids.get(deezer_id) or previous_isrcs.get(row["isrc"]) or row["id"]
         row.update(rhythms.get(str(deezer_id), {}))
         # For reissues, prefer the ISRC. Review tracks that share an artist and title with a different ISRC.
-        title = row["title"]
-        version = row["version"]
-        if version and title.endswith(version):
-            title = title[:-len(version)].rstrip(" ([")
-        name = (normalize(row["artist"]), normalize(title), normalize(version or ""))
+        name = recording_name(row)
         if row["id"] in ids or deezer_id in references or (row["isrc"] and row["isrc"] in isrcs):
             rejected.append({"deezerId": deezer_id, "title": row["title"], "reason": "recording already included"})
             return
@@ -250,13 +264,16 @@ def main():
             isrcs.add(row["isrc"])
 
     with ThreadPoolExecutor(max_workers=8) as pool:
-        initial = [(seed["deezerId"], seed, None) for seed in legacy]
-        for candidate, result in zip(initial, pool.map(lambda item: inspect(api, item), initial)):
-            add(candidate, result)
-        print(f"{len(tracks)}/{len(legacy)} original tracks confirmed.", flush=True)
-        if len(tracks) != len(legacy):
-            write(args.report, json.dumps({"validated": len(tracks), "rejected": rejected, "review": review}, ensure_ascii=False, indent=2) + "\n")
-            return 1
+        if args.extend:
+            print(f"{reused} published tracks kept.", flush=True)
+        else:
+            initial = [(seed["deezerId"], seed, None) for seed in legacy]
+            for candidate, result in zip(initial, pool.map(lambda item: inspect(api, item), initial)):
+                add(candidate, result)
+            print(f"{len(tracks)}/{len(legacy)} original tracks confirmed.", flush=True)
+            if len(tracks) != len(legacy):
+                write(args.report, json.dumps({"validated": len(tracks), "rejected": rejected, "review": review}, ensure_ascii=False, indent=2) + "\n")
+                return 1
         profile_groups = defaultdict(list)
         for seed in seed_rows():
             profile_groups[seed["genre"]].append(seed)
@@ -279,14 +296,14 @@ def main():
             start += len(batch)
             for candidate, result in zip(batch, pool.map(lambda item: inspect(api, item), batch)):
                 add(candidate, result)
-            # Keep the published catalog intact when testing a smaller batch.
-            if len(tracks) >= len(previous):
-                publish(tracks)
             print(f"{len(tracks)}/{args.target} tracks validated.", flush=True)
 
+    # Keep the published catalog intact during an incomplete import or a smaller test batch.
+    if len(tracks) == args.target and len(tracks) >= len(previous):
+        publish(tracks)
     report = {
         "checkedAt": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-        "target": args.target, "validated": len(tracks), "legacy": len(legacy),
+        "target": args.target, "validated": len(tracks), "reused": reused, "legacy": len(legacy),
         "albums": len(albums), "albumSeeds": len(seeds),
         "genres": Counter(row["genre"] for row in tracks),
         "artists": len({row["artistId"] for row in tracks}),

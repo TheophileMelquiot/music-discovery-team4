@@ -197,3 +197,83 @@ Pop | Indie pop | Calm | Elliott Smith | Either/Or
 Rock | Indie rock | Energetic | Pavement | Crooked Rain, Crooked Rain
 Rock | Psychedelic | Energetic | Unknown Mortal Orchestra | Multi-Love
 Rock | Classic rock | Playful | The Beatles | Abbey Road
+Electronic | House | Danceable | Basement Jaxx | Remedy
+Electronic | House | Danceable | Moodymann | Black Mahogani
+Electronic | House | Danceable | Todd Terje | It's Album Time
+Electronic | French touch | Danceable | Alan Braxe | The Upper Cuts
+Electronic | Downtempo | Melancholic | Massive Attack | Protection
+Electronic | Downtempo | Dark | Tricky | Maxinquaye
+Electronic | IDM | Calm | Boards of Canada | Geogaddi
+Electronic | IDM | Dark | Squarepusher | Hard Normal Daddy
+Electronic | Bass music | Energetic | The Prodigy | Music for the Jilted Generation
+Electronic | Synthwave | Dark | Perturbator | The Uncanny Valley
+Pop | French-language pop | Melancholic | Françoise Hardy | La question
+Pop | French-language pop | Playful | France Gall | Babacar
+Pop | French-language pop | Warm | Clara Luciani | Cœur
+Pop | French-language pop | Melancholic | Pomme | Les failles
+Pop | Art pop | Playful | Kate Bush | The Dreaming
+Pop | Art pop | Danceable | Robyn | Body Talk
+Pop | Art pop | Melancholic | Lorde | Melodrama
+Pop | Art pop | Playful | Japanese Breakfast | Jubilee
+Pop | Indie pop | Calm | The xx | xx
+Pop | Indie pop | Melancholic | Beach House | Bloom
+Rock | Classic rock | Energetic | The Rolling Stones | Sticky Fingers
+Rock | Classic rock | Playful | Talking Heads | Remain in Light
+Rock | Indie rock | Energetic | The Strokes | Is This It
+Rock | Indie rock | Warm | The War On Drugs | Lost In The Dream
+Rock | Post-punk | Dark | Joy Division | Unknown Pleasures
+Rock | Post-punk | Dark | Interpol | Turn On The Bright Lights
+Rock | Shoegaze | Melancholic | Ride | Nowhere
+Rock | Shoegaze | Energetic | Lush | Spooky
+Rock | Psychedelic | Melancholic | Tame Impala | Lonerism
+Rock | Metal | Energetic | System Of A Down | Toxicity
+Hip-hop | French rap | Dark | Booba | Temps mort
+Hip-hop | French rap | Melancholic | Damso | Ipséité
+Hip-hop | French rap | Warm | Oxmo Puccino | Opéra Puccino
+Hip-hop | French rap | Energetic | 113 | Les Princes de la Ville
+Hip-hop | Alternative rap | Energetic | Kendrick Lamar | To Pimp A Butterfly
+Hip-hop | Alternative rap | Warm | The Roots | Things Fall Apart
+Hip-hop | Alternative rap | Playful | De La Soul | 3 Feet High and Rising
+Hip-hop | Boom bap | Dark | GZA | Liquid Swords
+Hip-hop | Boom bap | Warm | A Tribe Called Quest | Midnight Marauders
+Hip-hop | Instrumental hip-hop | Calm | RJD2 | Deadringer
+Soul | Classic soul | Warm | Al Green | Let's Stay Together
+Soul | Classic soul | Warm | Bill Withers | Still Bill
+Soul | Classic soul | Danceable | Curtis Mayfield | Superfly
+Soul | Classic soul | Danceable | Stevie Wonder | Talking Book
+Soul | Neo-soul | Warm | D'Angelo | Brown Sugar
+Soul | Neo-soul | Melancholic | Cleo Sol | Rose in the Dark
+Soul | Neo-soul | Warm | Erykah Badu | Mama's Gun
+Soul | Alternative R&B | Melancholic | SZA | SOS
+Soul | Alternative R&B | Warm | Frank Ocean | Channel Orange
+Soul | Alternative R&B | Dark | FKA twigs | MAGDALENE
+Jazz | Modal jazz | Calm | John Coltrane | Crescent
+Jazz | Modal jazz | Warm | Miles Davis | In A Silent Way
+Jazz | Hard bop | Energetic | Sonny Rollins | Saxophone Colossus
+Jazz | Hard bop | Warm | Cannonball Adderley | Somethin' Else
+Jazz | Vocal jazz | Calm | Billie Holiday | Lady in Satin
+Jazz | Vocal jazz | Warm | Nina Simone | Little Girl Blue
+Jazz | Fusion | Energetic | Mahavishnu Orchestra | The Inner Mounting Flame
+Jazz | Fusion | Danceable | Roy Ayers Ubiquity | Everybody Loves The Sunshine
+Jazz | Contemporary jazz | Danceable | Ezra Collective | Where I'm Meant To Be
+Jazz | Contemporary jazz | Energetic | Kamasi Washington | The Epic
+Instrumental | Neoclassical | Melancholic | Max Richter | The Leftovers: Season 1
+Instrumental | Neoclassical | Calm | Nils Frahm | All Melody
+Instrumental | Neoclassical | Calm | Hania Rani | Home
+Instrumental | Neoclassical | Warm | Dustin O'Halloran | Lumiere
+Instrumental | Ambient | Calm | Brian Eno | Apollo: Atmospheres And Soundtracks
+Instrumental | Ambient | Calm | Harold Budd | The Pavilion of Dreams
+Instrumental | Ambient | Dark | Tim Hecker | Harmony in Ultraviolet
+Instrumental | Film music | Melancholic | Jóhann Jóhannsson | Arrival
+Instrumental | Film music | Warm | Jon Brion | Eternal Sunshine of the Spotless Mind
+Instrumental | Post-rock | Energetic | Mogwai | Young Team
+World music | Afrobeat | Danceable | Fela Kuti | Expensive Shit
+World music | Afro-folk | Warm | Ali Farka Touré & Toumani Diabaté | In the Heart of the Moon
+World music | Afropop | Danceable | Rema | Rave & Roses
+World music | Afropop | Danceable | Ayra Starr | 19 & Dangerous
+World music | MPB | Warm | Caetano Veloso | Transa
+World music | MPB | Playful | Gilberto Gil | Expresso 2222
+World music | Salsa | Danceable | Celia Cruz & Johnny Pacheco | Celia & Johnny
+World music | Reggaeton | Danceable | Bad Bunny | YHLQMDLG
+World music | Reggae | Warm | Burning Spear | Marcus Garvey
+World music | Folk | Melancholic | Laura Marling | Song For Our Daughter

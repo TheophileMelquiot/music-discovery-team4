@@ -13,7 +13,7 @@ const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 const widgetOrigin = "https://widget.deezer.com";
 const tracksById = new Map(catalogue.map(track => [track.id, track]));
 const key = "music-discovery.v1.";
-const appVersion = "1.1.0";
+const appVersion = "1.2.2";
 const labels = ["Stay close", "Mostly familiar", "Balanced", "Adventurous", "Surprise me"];
 const help = ["Focus on what you know.", "One adventurous pick in four.", "Two adventurous picks in four.", "Three adventurous picks in four.", "Focus on less familiar artists and styles."];
 const votes = Object.create(null);
@@ -24,6 +24,7 @@ let profile = null, accountSave = null, accountFailure = null;
 let pendingProgress = false, unconfirmedProgress = null;
 const pendingStudyEvents = [];
 let draw = null, impressionRecorded = false;
+let upcoming = null, widgetPrefetch = null;
 let accountBusy = false;
 let sleeveMotion;
 
@@ -43,6 +44,7 @@ function applyProgress(state, likes = []) {
   seen = Array.isArray(state.seen) ? [...new Set(state.seen.filter(id => tracksById.has(id)))] : [];
   current = (!votes[state.current] && tracksById.get(state.current)) || null;
   draw = null;
+  upcoming = null;
   impressionRecorded = false;
   replay = (votes[state.replay] === 1 && tracksById.get(state.replay)) || null;
   level = Number.isInteger(state.level) && labels[state.level] ? state.level : 2;
@@ -50,7 +52,7 @@ function applyProgress(state, likes = []) {
   autoSound = ["on", "off"].includes(state.autoSound) ? state.autoSound : "unset";
 }
 
-// Lit le thème et le format du navigateur pour l'invité comme pour les comptes.
+// Lit le thème et le format de ce navigateur.
 function restoreDevicePreferences() {
   try {
     const storedTheme = localStorage.getItem(key + "theme");
@@ -61,38 +63,11 @@ function restoreDevicePreferences() {
   }
 }
 
-// Restaure les données de l'invité enregistrées avant la connexion.
-function restoreGuest() {
-  const likes = [];
-  let state = {};
-  try {
-    // One key per track keeps favorites compatible with the original version and other tabs.
-    for (const track of catalogue) {
-      if (localStorage.getItem(key + track.id) === "1") likes.push(track.id);
-    }
-    state = JSON.parse(sessionStorage.getItem(key + "session") || "{}") || {};
-  } catch {
-    storageWarning = "Storage is unavailable. Your choices are still available on this page.";
-  }
-  applyProgress(state, likes);
-}
-
-// Enregistre la progression au bon endroit selon le profil actif.
-function persistSession(progressChanged = false) {
-  if (profile) {
-    if (progressChanged) {
-      pendingProgress = true;
-      window.addEventListener("beforeunload", warnBeforeLeaving);
-      void flushAccountProgress();
-    }
-    return;
-  }
-  try {
-    const dislikes = Object.keys(votes).filter(id => votes[id] === -1);
-    sessionStorage.setItem(key + "session", JSON.stringify({ current: current?.id, replay: replay?.id, seen, dislikes, level, slot, autoSound }));
-  } catch {
-    storageWarning = "This tab can’t save your progress.";
-  }
+function saveProgress() {
+  if (!profile?.studyConsent) return;
+  pendingProgress = true;
+  window.addEventListener("beforeunload", warnBeforeLeaving);
+  void flushAccountProgress();
 }
 
 // Le navigateur prévient l'utilisateur si une sauvegarde est encore en cours ou en échec.
@@ -103,8 +78,7 @@ function warnBeforeLeaving(event) {
 
 function writePreference(name, value) {
   try {
-    if (value === null) localStorage.removeItem(key + name);
-    else localStorage.setItem(key + name, value);
+    localStorage.setItem(key + name, value);
   } catch {
     storageWarning = "This change applies to this page only.";
   }
@@ -113,7 +87,6 @@ function writePreference(name, value) {
 function saveLike(id, liked) {
   if (liked) votes[id] = 1;
   else delete votes[id];
-  if (!profile) writePreference(id, liked ? "1" : null);
 }
 
 // Keep the HTTP status so the account UI can distinguish conflicts from network errors.
@@ -137,8 +110,10 @@ async function requestAccount(data) {
 function studyEvent(type, track = current) {
   const ranked = track && draw?.track === track ? draw : null;
   const pool = adventurous => adventurous ? "adventurous" : "familiar";
+  // Attribute a card to the dial setting that picked it. Dial events report the new setting.
+  const eventLevel = type === "dial" ? level : ranked?.level ?? level;
   return {
-    id: crypto.randomUUID(), type, track: track?.id ?? null, time: Date.now(), level, version: appVersion,
+    id: crypto.randomUUID(), type, track: track?.id ?? null, time: Date.now(), level: eventLevel, version: appVersion,
     requested: ranked ? (ranked.requested === null ? "starter" : pool(ranked.requested)) : null,
     actual: ranked ? (ranked.requested === null ? "starter" : pool(ranked.adventure)) : null
   };
@@ -216,8 +191,21 @@ function flushAccountProgress() {
           action: "save", profileId: profile.id, revision: profile.revision, ...unconfirmedProgress
         });
         profile.revision = saved.revision;
+        profile.progress = unconfirmedProgress.progress;
         unconfirmedProgress = null;
       } catch (error) {
+        if (error.status === 401) {
+          requireSignIn("Your session ended. Sign in again to continue. Your latest changes were unsaved.");
+          return false;
+        }
+        if (error.status === 403) {
+          profile.studyConsent = null;
+          clearPendingProgress();
+          applyProgress(profile.progress || {}, profile.progress?.likes);
+          showProfileControls();
+          lockFeed("Join the study to continue. Your latest changes were unsaved.");
+          return false;
+        }
         accountFailure = error;
         showAccountStatus();
         return false;
@@ -231,31 +219,74 @@ function flushAccountProgress() {
   return accountSave;
 }
 
-// Charge le compte ou l'invité et ouvre sa carte dans le flux.
-function openProfile(nextProfile) {
-  profile = nextProfile;
-  if (profile) {
-    storageWarning = "";
-    const progress = profile.progress || {};
-    applyProgress(progress, progress.likes);
-  } else {
-    restoreGuest();
-  }
-  el("account").textContent = profile ? "Account" : "Sign in";
+function showProfileControls() {
+  accountDialog.setAttribute("closedby", profile?.studyConsent ? "closerequest" : "none");
+  el("app-navigation").hidden = !profile?.studyConsent;
+  el("app-preferences").hidden = !profile?.studyConsent;
+  el("close-account").hidden = !profile?.studyConsent;
+  el("account-intro").hidden = Boolean(profile);
   el("account-title").textContent = profile ? "Account" : "Sign in";
   el("account-login").hidden = Boolean(profile);
+  el("account-nickname").textContent = profile?.nickname || "";
+  el("account-nickname").hidden = !profile?.nickname;
   el("account-actions").hidden = !profile;
   updateStudySettings();
-  updatePreferences();
-  if (!current) advance(!profile);
-  displayCard(false);
+}
+
+function openProfile(nextProfile, focus = false) {
+  profile = nextProfile;
+  const progress = profile.progress || {};
+  applyProgress(progress, progress.likes);
+  showProfileControls();
+  if (!profile.studyConsent) {
+    lockFeed();
+    return;
+  }
+  if (!current) advance(false);
+  accountDialog.close();
+  displayCard(focus);
   announce();
+}
+
+function clearPendingProgress() {
+  pendingProgress = false;
+  unconfirmedProgress = null;
+  pendingStudyEvents.length = 0;
+  accountFailure = null;
+  window.removeEventListener("beforeunload", warnBeforeLeaving);
+}
+
+function lockFeed(message = "") {
+  stopAudio();
+  audioControls.close();
+  resetDialog.close();
+  el("feed").hidden = true;
+  el("saved").hidden = true;
+  showAccountStatus(message);
+  if (!accountDialog.open) accountDialog.showModal();
+  focusAccessControl();
+}
+
+function focusAccessControl() {
+  if (accountBusy || profile?.studyConsent) return;
+  el(profile ? "study-toggle" : "nickname").focus();
+}
+
+function requireSignIn(message = "") {
+  profile = null;
+  clearPendingProgress();
+  applyProgress({});
+  showProfileControls();
+  el("account-login").reset();
+  setAccountMode(false);
+  lockFeed(message);
 }
 
 // Empêche les doubles clics et garde le dialogue ouvert pendant un changement de session.
 function setAccountBusy(busy) {
   accountBusy = busy;
-  for (const id of ["close-account", "sign-in", "sign-out", "retry-save", "reload-progress", "study-toggle"]) {
+  for (const id of ["close-account", "nickname", "account-pin",
+    "sign-in", "account-mode", "sign-out", "retry-save", "reload-progress", "study-toggle"]) {
     el(id).disabled = busy;
   }
 }
@@ -282,22 +313,74 @@ function updatePreferences() {
   setIcon(formatButton, phone ? "screen" : "phone");
 }
 
-// Choisit la prochaine carte à partir de la progression active.
-function advance(save = true) {
-  draw = rankNext(catalogue, votes, seen, level, slot);
+// Retrouve la même première carte sur un autre appareil tant que le compte n'a pas de progression.
+function accountStarterRandom(id) {
+  let state = Math.imul(id, 0x9e3779b1);
+  return () => {
+    state = (Math.imul(state, 1664525) + 1013904223) >>> 0;
+    return state / 2 ** 32;
+  };
+}
+
+// Promote the reserved track or draw the first card from the restored progress.
+function advance(save = true, reserved = null) {
+  const random = profile && seen.length === 0 ? accountStarterRandom(profile.id) : Math.random;
+  const selection = reserved?.draw ?? rankNext(catalogue, votes, seen, level, slot, undefined, random);
+  draw = selection && { ...selection, level: reserved?.level ?? level };
+  upcoming = null;
   current = draw?.track ?? null;
   impressionRecorded = false;
   if (current) {
     seen.push(current.id);
-    if (Object.keys(votes).length) slot = (slot + 1) % 4;
+    // A card picked before the first vote or a dial change uses no slot in the new cycle.
+    if (draw.requested !== null && reserved?.usesSlot !== false) slot = (slot + 1) % 4;
   }
-  if (save) persistSession(true);
+  if (save) saveProgress();
 }
 
+// Drop the current player and any speculative widget request when leaving the card.
 function stopAudio() {
-  // Removing the widget stops ongoing and pending playback.
+  widgetPrefetch?.remove();
+  widgetPrefetch = null;
   widget = null;
   player.replaceChildren();
+}
+
+// Reserve one card while the current song is playing, without recording an impression.
+function prepareNext() {
+  if (!upcoming) {
+    const heard = seen.includes(current.id) ? seen : [...seen, current.id];
+    const next = rankNext(catalogue, votes, heard, level, slot);
+    if (!next) return;
+    upcoming = { draw: next, level, usesSlot: true };
+    if (next.track.cover) {
+      const image = new Image();
+      image.fetchPriority = "low";
+      image.src = next.track.cover;
+    }
+  }
+  prefetchNextWidget();
+}
+
+// Use the same Deezer URL for the active widget and its speculative request.
+function widgetUrl(track) {
+  const url = new URL(`/widget/${theme}/track/${track.deezerId}`, widgetOrigin);
+  url.searchParams.set("tracklist", "false");
+  if (autoSound === "on") url.searchParams.set("autoplay", "1");
+  return url.href;
+}
+
+// Ask the browser to warm the widget document without running the player.
+function prefetchNextWidget() {
+  if (!upcoming || replay || libraryOpen || !widget || autoSound !== "on") return;
+  const href = widgetUrl(upcoming.draw.track);
+  if (widgetPrefetch?.href === href) return;
+  widgetPrefetch?.remove();
+  // shortcut: the widget requests the audio on playback, revisit if Deezer supports silent buffering.
+  widgetPrefetch = document.createElement("link");
+  widgetPrefetch.rel = "prefetch";
+  widgetPrefetch.href = href;
+  document.head.append(widgetPrefetch);
 }
 
 function updateSound() {
@@ -309,14 +392,11 @@ function updateSound() {
   setIcon(sound, active ? "sound" : "mute");
 }
 
+// Start the official Deezer widget for the displayed track.
 function mountAudio(track) {
   const iframe = document.createElement("iframe");
   iframe.title = `Deezer preview: ${track.title} by ${track.artist}`;
-  const url = new URL(`/widget/${theme}/track/${track.deezerId}`, widgetOrigin);
-  url.searchParams.set("tracklist", "false");
-  // The widget accepts this setting. The browser decides whether sound can start.
-  if (autoSound === "on") url.searchParams.set("autoplay", "1");
-  iframe.src = url;
+  iframe.src = widgetUrl(track);
   iframe.allow = "autoplay; encrypted-media; clipboard-write";
   iframe.addEventListener("error", () => {
     if (widget === iframe) announce("The Deezer player is unavailable. Use the Deezer link to open this track.");
@@ -336,13 +416,15 @@ function updateLevel() {
     : "This setting takes effect after your first vote.";
 }
 
+// Apply a new exploration level after the already reserved card.
 function setLevel(value) {
   if (value === level) return;
   level = value;
   slot = 0;
+  if (upcoming) upcoming.usesSlot = false;
   updateLevel();
   queueStudyEvent("dial");
-  persistSession(true);
+  saveProgress();
 }
 
 function turnDial(event) {
@@ -365,6 +447,7 @@ function updateNavigation() {
   el("count").hidden = !count;
 }
 
+// Show the current card and prepare its successor when in the discovery feed.
 function displayCard(focus = true) {
   stopAudio();
   audioControls.close();
@@ -407,6 +490,7 @@ function displayCard(focus = true) {
     ], { duration: 260, easing: "cubic-bezier(.22, .77, .31, 1)" });
   }
   mountAudio(track);
+  if (!replay) prepareNext();
   el("reactions").hidden = Boolean(replay);
   el("explore").hidden = Boolean(replay);
   el("back").hidden = !replay;
@@ -423,10 +507,7 @@ function showLibrary(focus = true) {
   stopAudio();
   audioControls.close();
   libraryOpen = true;
-  if (replay) {
-    replay = null;
-    persistSession();
-  }
+  replay = null;
   el("feed").hidden = true;
   el("saved").hidden = false;
   updateNavigation();
@@ -459,7 +540,6 @@ function showLibrary(focus = true) {
     play.onclick = () => {
       replay = track;
       if (autoSound === "unset") autoSound = "on";
-      persistSession();
       displayCard();
     };
     const remove = document.createElement("button");
@@ -469,7 +549,7 @@ function showLibrary(focus = true) {
     remove.onclick = () => {
       saveLike(track.id, false);
       queueStudyEvent("remove_like", track);
-      if (profile) persistSession(true);
+      saveProgress();
       showLibrary();
       announce("Removed from favorites.");
     };
@@ -482,16 +562,15 @@ function showLibrary(focus = true) {
   }
 }
 
+// Record the reaction on this card, then show the track picked before the reaction.
 function react(vote, gesture = false) {
   if (!current || replay || libraryOpen) return;
   void recordStudyImpression();
   queueStudyEvent(vote === 1 ? "like" : vote === -1 ? "dislike" : "skip");
-  // Stop the player before picking a track to avoid overlap during rapid gestures.
-  stopAudio();
   if (!gesture && autoSound === "unset") autoSound = "on";
   if (vote === 1) saveLike(current.id, true);
   if (vote === -1) votes[current.id] = -1;
-  advance();
+  advance(true, upcoming);
   displayCard();
   announce(vote === 1 ? "Added to favorites." : vote === -1 ? "Vote recorded." : "");
 }
@@ -514,9 +593,6 @@ el("restart").onclick = () => { seen = []; slot = 0; advance(); displayCard(); a
 el("library").onclick = el("back").onclick = el("open-library").onclick = () => { announce(); showLibrary(); };
 el("reset-recommendations").onclick = () => resetDialog.showModal();
 el("confirm-reset").onclick = () => {
-  if (!profile) {
-    for (const id of Object.keys(votes)) if (votes[id] === 1) writePreference(id, null);
-  }
   applyProgress({ autoSound });
   queueStudyEvent("reset", null);
   resetDialog.close();
@@ -527,23 +603,45 @@ el("confirm-reset").onclick = () => {
 el("discover").onclick = el("back-to-feed").onclick = () => {
   if (!libraryOpen && !replay) return;
   replay = null;
-  persistSession();
   displayCard();
   announce();
 };
-el("theme").onclick = () => { theme = theme === "dark" ? "light" : "dark"; writePreference("theme", theme); updatePreferences(); };
+el("theme").onclick = () => {
+  theme = theme === "dark" ? "light" : "dark";
+  writePreference("theme", theme);
+  updatePreferences();
+  prefetchNextWidget();
+};
 el("format").onclick = () => { phone = !phone; writePreference("phone", phone ? "1" : null); updatePreferences(); };
 
-// Le dialogue garde la progression active jusqu'à ce que le serveur confirme la connexion.
+function setAccountMode(registering) {
+  el("account-login").dataset.mode = registering ? "register" : "login";
+  const title = registering ? "Create an account" : "Sign in";
+  el("account-title").textContent = title;
+  el("sign-in").textContent = title;
+  el("account-mode").textContent = registering ? "Back to sign in" : "Create an account";
+  el("account-pin").autocomplete = registering ? "new-password" : "current-password";
+}
+
+// Le dialogue garde la progression active jusqu'à la confirmation du serveur.
 el("account").onclick = () => {
   showAccountStatus();
   accountDialog.showModal();
-  if (!profile) el("access-code").focus();
+};
+el("account-mode").onclick = () => {
+  setAccountMode(el("account-login").dataset.mode !== "register");
+  showAccountStatus();
+  el("nickname").focus();
 };
 accountDialog.addEventListener("cancel", event => {
-  if (accountBusy) event.preventDefault();
+  if (accountBusy || !profile?.studyConsent) event.preventDefault();
 });
 accountDialog.addEventListener("close", () => {
+  if (!profile?.studyConsent) {
+    if (!accountDialog.open) accountDialog.showModal();
+    focusAccessControl();
+    return;
+  }
   el("account-login").reset();
   void recordStudyImpression();
 });
@@ -553,48 +651,51 @@ el("study-toggle").onclick = async () => {
   setAccountBusy(true);
   const enabled = !profile.studyConsent;
   try {
+    if (accountSave) await accountSave;
+    if (!profile) return;
     const result = await requestAccount({ action: "study", profileId: profile.id, enabled });
-    profile.studyConsent = result.studyConsent;
-    if (!enabled) {
-      pendingStudyEvents.length = 0;
-      if (unconfirmedProgress) unconfirmedProgress.events = [];
-    }
-    impressionRecorded = false;
-    updateStudySettings();
-    showAccountStatus(enabled ? "You joined the study." : "You left the study and your activity was deleted.");
-  } catch {
-    showAccountStatus("Could not change your study preference. Try again.");
+    clearPendingProgress();
+    openProfile(result.profile, enabled);
+    if (!enabled) showAccountStatus("You left the study and your activity was deleted.");
+  } catch (error) {
+    if (error.status === 401) requireSignIn("Your session ended. Sign in again to continue.");
+    else showAccountStatus("Could not change your study preference. Try again.");
   } finally {
     setAccountBusy(false);
+    focusAccessControl();
   }
 };
 el("account-login").onsubmit = async event => {
   event.preventDefault();
   if (accountBusy || profile) return;
+  const action = event.currentTarget.dataset.mode;
+  const data = { action, nickname: el("nickname").value, pin: el("account-pin").value };
   setAccountBusy(true);
   showAccountStatus();
   try {
-    const result = await requestAccount({ action: "login", code: el("access-code").value });
-    openProfile(result.profile);
-    accountDialog.close();
+    const result = await requestAccount(data);
+    openProfile(result.profile, true);
   } catch (error) {
-    showAccountStatus(error.status === 401 ? error.message : "Could not sign in. Try again.");
+    const fallback = action === "register" ? "Could not create the account. Try again." : "Could not sign in. Try again.";
+    showAccountStatus([401, 409, 422, 429].includes(error.status) ? error.message : fallback);
   } finally {
     setAccountBusy(false);
+    focusAccessControl();
   }
 };
 
-// Attend les sauvegardes avant de retourner au profil invité.
+// Attend les sauvegardes avant de revenir à la connexion.
 el("sign-out").onclick = async () => {
   if (accountBusy || !profile) return;
   setAccountBusy(true);
   try {
     if (!await flushAccountProgress()) return;
     await requestAccount({ action: "logout", profileId: profile.id });
-    openProfile(null);
-    accountDialog.close();
+    requireSignIn();
   } catch (error) {
-    if (error.status === 401 || error.status === 409) {
+    if (error.status === 401) {
+      requireSignIn("Your session ended. Sign in again to continue.");
+    } else if (error.status === 409) {
       accountFailure = error;
       showAccountStatus("Your session changed. Reload the page to continue.");
     } else {
@@ -602,6 +703,7 @@ el("sign-out").onclick = async () => {
     }
   } finally {
     setAccountBusy(false);
+    focusAccessControl();
   }
 };
 el("retry-save").onclick = () => { void flushAccountProgress(); };
@@ -620,9 +722,9 @@ new IntersectionObserver(entries => {
 el("sound").onclick = () => {
   autoSound = autoSound === "on" ? "off" : "on";
   updateSound();
-  persistSession();
   stopAudio();
   mountAudio(replay || current);
+  prefetchNextWidget();
 };
 el("cover").onerror = () => { el("cover").hidden = true; el("cover-error").hidden = false; };
 
@@ -631,11 +733,14 @@ window.addEventListener("message", event => {
   if (event.origin !== widgetOrigin || event.source !== widget?.contentWindow || event.data?.action !== "play" || autoSound !== "unset") return;
   autoSound = "on";
   updateSound();
-  persistSession();
+  prefetchNextWidget();
 });
 window.addEventListener("pagehide", stopAudio);
 window.addEventListener("pageshow", event => {
-  if (event.persisted && !libraryOpen && (replay || current) && !widget) mountAudio(replay || current);
+  if (event.persisted && !libraryOpen && (replay || current) && !widget) {
+    mountAudio(replay || current);
+    prefetchNextWidget();
+  }
 });
 
 const interactive = target => target.closest("button, a, input, iframe");
@@ -692,40 +797,28 @@ window.addEventListener("keydown", event => {
 });
 
 window.addEventListener("storage", event => {
-  if (event.storageArea !== localStorage || (event.key !== null && !event.key.startsWith(key))) return;
+  if (event.storageArea !== localStorage) return;
   if (event.key === key + "theme" || event.key === key + "phone") {
     if (event.key.endsWith("theme")) theme = event.newValue === "light" ? "light" : "dark";
     else phone = event.newValue === "1";
     updatePreferences();
-    return;
   }
-  if (profile) return;
-  const track = tracksById.get(event.key?.slice(key.length));
-  if (!track && event.key !== null) return;
-  if (track && event.newValue === "1") votes[track.id] = 1;
-  else {
-    for (const item of track ? [track] : catalogue) if (votes[item.id] === 1) delete votes[item.id];
-  }
-  const previous = current;
-  if (current && votes[current.id]) advance();
-  if (libraryOpen || (replay && !votes[replay.id])) showLibrary(false);
-  else if (!replay && current !== previous) displayCard(false);
-  else { updateNavigation(); updateLevel(); }
 });
 
-// Le serveur statique peut encore ouvrir le prototype en mode invité.
 async function start() {
   restoreDevicePreferences();
+  updatePreferences();
   el("catalogue-count").textContent = `${catalogue.length.toLocaleString("en-US")} tracks to discover`;
-  let activeProfile = null;
+  el("session-check").hidden = false;
   try {
-    const result = await requestAccount();
-    activeProfile = result.profile;
-    el("account").hidden = false;
-  } catch (error) {
-    if (error.status === 500) el("account").hidden = false;
+    const { profile: activeProfile } = await requestAccount();
+    if (activeProfile) openProfile(activeProfile);
+    else requireSignIn();
+  } catch {
+    requireSignIn("The account service is unavailable. Try again shortly.");
+  } finally {
+    el("session-check").hidden = true;
   }
-  openProfile(activeProfile);
 }
 
 void start();

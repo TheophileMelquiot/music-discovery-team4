@@ -5,6 +5,20 @@ CREATE TABLE IF NOT EXISTS profiles (
     revision INTEGER NOT NULL DEFAULT 0
 );
 
+CREATE TABLE IF NOT EXISTS account_credentials (
+    profile_id INTEGER PRIMARY KEY REFERENCES profiles (id) ON DELETE CASCADE,
+    nickname TEXT COLLATE NOCASE NOT NULL UNIQUE,
+    pin_hash TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS account_attempts (
+    scope TEXT PRIMARY KEY,
+    hits INTEGER NOT NULL,
+    expires_at INTEGER NOT NULL
+);
+
+CREATE INDEX IF NOT EXISTS account_attempts_expiry ON account_attempts (expires_at);
+
 CREATE TABLE IF NOT EXISTS study_consents (
     profile_id INTEGER PRIMARY KEY REFERENCES profiles (id) ON DELETE CASCADE,
     consent_id TEXT NOT NULL,

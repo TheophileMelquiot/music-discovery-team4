@@ -16,12 +16,22 @@ function serveLocal(route, pathname) {
   return route.fulfill({ path: path.join(__dirname, "../public", pathname === "/" ? "index.html" : pathname) });
 }
 
-// Le test simulé n'a pas de serveur de comptes et couvre le parcours invité.
-function serveGuestAccount(route) {
-  return route.fulfill({ json: { profile: null } });
+function testAccount() {
+  const profile = { id: 1, nickname: "PlaybackTest", revision: 0, progress: null, studyConsent: "test-consent" };
+  return {
+    profile,
+    serve(route) {
+      if (route.request().method() === "GET") return route.fulfill({ json: { profile } });
+      if (route.request().postDataJSON().action === "track") return route.fulfill({ json: { studyConsent: profile.studyConsent } });
+      profile.progress = route.request().postDataJSON().progress;
+      profile.revision += 1;
+      return route.fulfill({ json: { revision: profile.revision } });
+    }
+  };
 }
 
 async function checkWidget(page, track, { auto = true, theme = "dark", ready = true } = {}) {
+  await page.locator("#card").waitFor();
   assert.equal(await page.locator("#title").innerText(), track.title);
   assert.equal(await page.locator("#cover").getAttribute("src"), track.cover);
   const spotify = new URL(await page.locator("#add-spotify").getAttribute("href"));
@@ -75,12 +85,13 @@ async function checkPlayback() {
     const ids = new Set(catalogue.map(track => String(track.deezerId)));
     const covers = new Set(catalogue.map(track => track.cover));
     const unexpected = [];
+    const account = testAccount();
     let blockedId, blockedRequested = false;
     await context.route("**/*", route => {
       const address = route.request().url();
       const url = new URL(address);
       if (url.origin === deezer && ids.has(url.pathname.split("/").at(-1))) {
-        if (url.pathname.endsWith(`/${blockedId}`)) {
+        if (route.request().isNavigationRequest() && url.pathname.endsWith(`/${blockedId}`)) {
           blockedRequested = true;
           return route.abort();
         }
@@ -90,13 +101,18 @@ async function checkPlayback() {
         return route.fulfill({ contentType: "image/svg+xml", body: '<svg xmlns="http://www.w3.org/2000/svg" width="500" height="500"/>' });
       }
       if (url.origin === origin) {
-        if (url.pathname === "/api/account.php") return serveGuestAccount(route);
+        if (url.pathname === "/api/account.php") return account.serve(route);
         if (files.has(url.pathname)) return serveLocal(route, url.pathname);
       }
       unexpected.push(address);
       return route.abort();
     });
     const page = await context.newPage();
+    const reload = async () => {
+      await page.waitForFunction(() => !accountSave);
+      await page.reload();
+      await page.locator("#account").waitFor();
+    };
     const errors = [];
     page.on("pageerror", error => errors.push(error.message));
     await page.goto(base);
@@ -108,19 +124,29 @@ async function checkPlayback() {
     const history = [];
     const votes = {};
     let slot = 0;
+    // Predict each personalized card using the votes and dial at reservation time.
     const next = () => {
       const track = pickNext(catalogue, votes, history, 4, slot);
       history.push(track.id);
       if (Object.keys(votes).length) slot = (slot + 1) % 4;
       return track;
     };
-    const first = next();
+    await page.locator("#card").waitFor();
+    const starterUrl = new URL(await page.locator("#player iframe").getAttribute("src"));
+    const first = catalogue.find(track => String(track.deezerId) === starterUrl.pathname.split("/").at(-1));
+    assert.ok(first, "The starter widget uses a track from the catalogue.");
+    history.push(first.id);
     const initial = await checkWidget(page, first, { auto: false });
+    const prefetch = page.locator('link[rel="prefetch"]');
+    assert.equal(await prefetch.count(), 0);
     await checkFirstScreen(page);
     assert.ok(!await page.locator("#player iframe").isVisible());
     await page.locator("#sound").tap();
     const enabled = await checkWidget(page, first);
     assert.ok(initial.isDetached());
+    const queuedId = await page.evaluate(() => upcoming.draw.track.id);
+    const queuedUrl = await prefetch.getAttribute("href");
+    assert.ok(queuedUrl.endsWith(`/track/${catalogue.find(track => track.id === queuedId).deezerId}?tracklist=false&autoplay=1`));
     const dial = page.locator("#dial");
     const level = page.getByRole("slider", { name: "Exploration level" });
     await level.press("ArrowLeft");
@@ -132,22 +158,30 @@ async function checkPlayback() {
     assert.equal(await page.locator("#level-name").innerText(), "Surprise me");
     assert.equal(await dial.evaluate(element => element.style.getPropertyValue("--angle")), "120deg");
     assert.ok(!enabled.isDetached());
-    await page.reload();
-    const restored = await checkWidget(page, first);
+    assert.equal(await prefetch.getAttribute("href"), queuedUrl);
+    await reload();
+    const restored = await checkWidget(page, first, { auto: false });
     assert.equal(await page.locator("#level").inputValue(), "4");
+    const restoredQueue = await page.evaluate(() => ({
+      id: upcoming.draw.track.id, requested: upcoming.draw.requested, seen: [...seen]
+    }));
+    const second = catalogue.find(track => track.id === restoredQueue.id);
+    assert.equal(restoredQueue.requested, null);
+    assert.deepEqual(restoredQueue.seen, [first.id]);
     await page.locator("#like").tap();
     votes[first.id] = 1;
-    const second = next();
+    history.push(second.id);
     const secondFrame = await checkWidget(page, second);
     assert.ok(restored.isDetached());
     assert.equal(await page.locator("#count").innerText(), "1");
 
-    await swipeUp(page, context);
     const third = next();
+    assert.ok((await prefetch.getAttribute("href")).includes(`/track/${third.deezerId}?`));
+    await swipeUp(page, context);
     const thirdFrame = await checkWidget(page, third);
     assert.ok(secondFrame.isDetached());
-    votes[third.id] = -1;
     const unavailable = next();
+    votes[third.id] = -1;
     blockedId = unavailable.deezerId;
     await page.locator("#dislike").click();
     await checkWidget(page, unavailable, { ready: false });
@@ -187,9 +221,8 @@ async function checkPlayback() {
     await page.locator("#library").click();
     assert.ok(active.isDetached());
     assert.equal(await page.locator("#player iframe").count(), 0);
+    assert.equal(await prefetch.count(), 0);
     await page.locator(".replay").click();
-    await checkWidget(page, first, { theme: "light" });
-    await page.reload();
     const favorite = await checkWidget(page, first, { theme: "light" });
     await page.locator("#back").click();
     assert.ok(favorite.isDetached());
@@ -198,16 +231,19 @@ async function checkPlayback() {
     await page.locator("#sound").click();
     assert.ok(resumed.isDetached());
     await checkWidget(page, current, { theme: "light", auto: false });
+    assert.equal(await prefetch.count(), 0);
 
     await page.locator("#library").click();
     await page.locator(".replay").click();
-    const repeated = await checkWidget(page, first, { theme: "light", auto: false });
+    await checkWidget(page, first, { theme: "light", auto: false });
+    await page.waitForFunction(() => !accountSave);
     const other = await context.newPage();
     await other.goto(base);
     await other.locator("#library").click();
     await other.getByRole("button", { name: /^Remove / }).click();
-    await page.locator("#saved-empty").waitFor({ state: "visible" });
-    assert.ok(repeated.isDetached());
+    await other.waitForFunction(() => !accountSave);
+    await other.locator("#saved-empty").waitFor();
+    await reload();
     assert.equal(await page.locator("#count").innerText(), "0");
 
     const long = catalogue.reduce((previous, track) => track.title.length > previous.title.length ? track : previous);
@@ -215,8 +251,8 @@ async function checkPlayback() {
     for (const [width, height] of [[320, 568], [360, 640], [390, 667], [390, 844]]) {
       await page.setViewportSize({ width, height });
       for (const track of [first, long, ambient]) {
-        await page.evaluate(id => sessionStorage.setItem("music-discovery.v1.session", JSON.stringify({ current: id, seen: [id] })), track.id);
-        await page.reload();
+        account.profile.progress = { current: track.id, seen: [track.id] };
+        await reload();
         await page.evaluate(() => window.scrollTo(0, 0));
         await checkWidget(page, track, { theme: "light", auto: false });
         if (track === ambient) assert.equal(await page.locator("#tags span").first().textContent(), "Ambient");
@@ -230,8 +266,8 @@ async function checkPlayback() {
       await page.keyboard.press("Tab");
       assert.ok(await page.evaluate(() => document.activeElement.matches(":focus-visible")));
     }
-    await page.evaluate(ids => sessionStorage.setItem("music-discovery.v1.session", JSON.stringify({ seen: ids })), catalogue.map(track => track.id));
-    await page.reload();
+    account.profile.progress = { seen: catalogue.map(track => track.id) };
+    await reload();
     assert.ok(await page.locator("#empty").isVisible());
     assert.equal(await page.locator("#player iframe").count(), 0);
     await page.locator("#restart").click();
@@ -239,18 +275,26 @@ async function checkPlayback() {
 
     await page.locator("#like").click();
     await page.locator("#dislike").click();
+    const beforeDial = await page.evaluate(() => ({ id: upcoming.draw.track.id, level }));
     await page.locator("#level").press("ArrowRight");
+    await page.locator("#skip").click();
+    const afterDial = await page.evaluate(() => ({
+      id: current.id, pickedAtLevel: studyEvent("impression").level, nextLevel: upcoming.level, slot
+    }));
+    assert.deepEqual(afterDial, {
+      id: beforeDial.id, pickedAtLevel: beforeDial.level, nextLevel: beforeDial.level + 1, slot: 0
+    });
     await page.locator("#library").click();
     await page.locator("#reset-recommendations").click();
     await page.getByRole("button", { name: "Cancel", exact: true }).click();
     assert.equal(await page.locator("#count").innerText(), "1");
     await page.locator("#reset-recommendations").click();
     await page.locator("#confirm-reset").click();
-    await page.reload();
+    await reload();
     await page.locator("#card").waitFor();
     assert.equal(await page.locator("#count").isVisible(), false);
     assert.equal(await page.locator("#level").inputValue(), "2");
-    const progress = await page.evaluate(() => JSON.parse(sessionStorage.getItem("music-discovery.v1.session")));
+    const progress = account.profile.progress;
     assert.deepEqual(progress.dislikes, []);
     assert.deepEqual(progress.seen, [progress.current]);
     assert.deepEqual(unexpected, []);
@@ -263,10 +307,12 @@ async function checkRealPlayback() {
   const browser = await chromium.launch({ channel: "msedge", headless: true });
   try {
     const context = await browser.newContext(devices["Pixel 7"]);
+    const account = testAccount();
+    await context.route(`${origin}/api/account.php`, route => account.serve(route));
     if (!process.env.APP_URL) {
       await context.route(`${origin}/**`, route => {
         const { pathname } = new URL(route.request().url());
-        if (pathname === "/api/account.php") return serveGuestAccount(route);
+        if (pathname === "/api/account.php") return account.serve(route);
         return files.has(pathname) ? serveLocal(route, pathname) : route.abort();
       });
     }
@@ -322,21 +368,6 @@ async function checkRealPlayback() {
     assert.ok(await elapsed() >= beforeOpening);
     const voted = await listen("Like", () => page.locator("#like").tap(), true);
     assert.ok(starting.isDetached());
-    if (process.argv.includes("--prefetch")) {
-      const state = await page.evaluate(() => new Promise(resolve => {
-        const track = pickNext(catalogue, votes, seen, level, slot);
-        const url = new URL(document.querySelector("#player iframe").src);
-        url.pathname = url.pathname.replace(/\d+$/, track.deezerId);
-        const link = document.createElement("link");
-        link.rel = "prefetch";
-        link.href = url.href;
-        link.onload = () => resolve("document loaded");
-        link.onerror = () => resolve("request refused");
-        setTimeout(() => resolve("timed out"), 1800);
-        document.head.append(link);
-      }));
-      console.log("Silent prefetch for the next widget document", state);
-    }
     const swiped = await listen("Swipe up", () => swipeUp(page, context), true);
     assert.ok(voted.isDetached());
     await Promise.all([

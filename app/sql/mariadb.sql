@@ -5,6 +5,20 @@ CREATE TABLE IF NOT EXISTS profiles (
     revision BIGINT UNSIGNED NOT NULL DEFAULT 0
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
+CREATE TABLE IF NOT EXISTS account_credentials (
+    profile_id BIGINT UNSIGNED NOT NULL PRIMARY KEY,
+    nickname VARCHAR(24) CHARACTER SET ascii COLLATE ascii_general_ci NOT NULL UNIQUE,
+    pin_hash VARCHAR(255) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+    FOREIGN KEY (profile_id) REFERENCES profiles (id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS account_attempts (
+    scope VARCHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL PRIMARY KEY,
+    hits SMALLINT UNSIGNED NOT NULL,
+    expires_at BIGINT UNSIGNED NOT NULL,
+    INDEX account_attempts_expiry (expires_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
 CREATE TABLE IF NOT EXISTS study_consents (
     profile_id BIGINT UNSIGNED NOT NULL PRIMARY KEY,
     consent_id CHAR(32) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,

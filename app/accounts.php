@@ -1,10 +1,22 @@
 <?php
 declare(strict_types=1);
 
+function accountDataDirectory(): string
+{
+    return getenv('ONDE_B_DATA_DIR') ?: __DIR__ . '/.local';
+}
+
+function ensureAccountDirectory(string $directory): void
+{
+    if (!is_dir($directory) && !@mkdir($directory, 0700, true) && !is_dir($directory)) {
+        throw new RuntimeException('Cannot create the private data directory.');
+    }
+}
+
 // La configuration privée choisit MariaDB. Sans configuration, SQLite sert aux tests locaux.
 function openAccountDatabase(bool $requireHostedDatabase = false): PDO
 {
-    $directory = getenv('ONDE_B_DATA_DIR') ?: __DIR__ . '/.local';
+    $directory = accountDataDirectory();
     $configuration = $directory . '/database.php';
     if (is_file($configuration)) {
         $settings = require $configuration;
@@ -27,9 +39,7 @@ function openAccountDatabase(bool $requireHostedDatabase = false): PDO
     if ($requireHostedDatabase) {
         throw new RuntimeException('Missing private database configuration.');
     }
-    if (!is_dir($directory) && !mkdir($directory, 0700, true) && !is_dir($directory)) {
-        throw new RuntimeException('Cannot create the data directory.');
-    }
+    ensureAccountDirectory($directory);
 
     $db = new PDO('sqlite:' . $directory . '/accounts.sqlite');
     $db->exec('PRAGMA busy_timeout = 5000');
@@ -38,38 +48,70 @@ function openAccountDatabase(bool $requireHostedDatabase = false): PDO
     return $db;
 }
 
-// Crée un profil ou change son code en conservant sa progression.
-function issueAccessCode(PDO $db, ?int $id): void
+// La clé reste privée et indépendante de la base de données.
+function accountPinInput(string $pin): string
 {
-    $code = bin2hex(random_bytes(16));
-    $hash = hash('sha256', $code);
-
-    if ($id === null) {
-        $insert = $db->prepare('INSERT INTO profiles (code_hash) VALUES (?)');
-        $insert->execute([$hash]);
-        $id = (int) $db->lastInsertId();
-    } else {
-        $update = $db->prepare('UPDATE profiles SET code_hash = ? WHERE id = ?');
-        $update->execute([$hash, $id]);
-        if ($update->rowCount() !== 1) {
-            throw new RuntimeException('Profile not found.');
+    $path = accountDataDirectory() . '/pin.key';
+    $file = fopen($path, 'c+b');
+    if ($file === false) {
+        throw new RuntimeException('Cannot open the PIN key.');
+    }
+    try {
+        if (!flock($file, LOCK_EX) || !chmod($path, 0600)) {
+            throw new RuntimeException('Cannot secure the PIN key.');
         }
+        $key = stream_get_contents($file);
+        if ($key === '') {
+            $key = random_bytes(32);
+            if (fwrite($file, $key) !== 32 || !fflush($file)) {
+                throw new RuntimeException('Cannot store the PIN key.');
+            }
+        }
+        if ($key === false || strlen($key) !== 32) {
+            throw new RuntimeException('Invalid PIN key.');
+        }
+        return hash_hmac('sha256', $pin, $key);
+    } finally {
+        fclose($file);
+    }
+}
+
+// Change le PIN en conservant la progression et en invalidant les sessions.
+function resetAccountPin(PDO $db, int $id): void
+{
+    $db->beginTransaction();
+    $update = $db->prepare('UPDATE profiles SET code_hash = ? WHERE id = ?');
+    $update->execute([bin2hex(random_bytes(32)), $id]);
+    $find = $db->prepare('SELECT nickname, pin_hash FROM account_credentials WHERE profile_id = ?');
+    $find->execute([$id]);
+    $credentials = $find->fetch(PDO::FETCH_ASSOC);
+    if (!$credentials) {
+        $db->rollBack();
+        throw new RuntimeException('Account not found.');
     }
 
-    // Le code est affiché une fois. La base conserve uniquement son empreinte.
-    echo "Profile $id, access code: " . implode('-', str_split($code, 8)) . PHP_EOL;
+    do {
+        $pin = sprintf('%04d', random_int(0, 9999));
+        $input = accountPinInput($pin);
+    } while (password_verify($input, $credentials['pin_hash']));
+    $update = $db->prepare('UPDATE account_credentials SET pin_hash = ? WHERE profile_id = ?');
+    $update->execute([password_hash($input, PASSWORD_BCRYPT), $id]);
+    $reset = $db->prepare('DELETE FROM account_attempts WHERE scope = ?');
+    $reset->execute(['nickname:' . strtolower($credentials['nickname'])]);
+    $db->commit();
+    echo "Profile $id, nickname: {$credentials['nickname']}, new PIN: $pin" . PHP_EOL;
 }
 
 // La gestion des codes est réservée au terminal de l'équipe.
 if (PHP_SAPI === 'cli') {
     $command = $argv[1] ?? '';
     $id = filter_var($argv[2] ?? null, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
-    if (!(($command === 'create' && $argc === 2) || ($command === 'reissue' && $argc === 3 && $id))) {
-        fwrite(STDERR, "Usage: php app/accounts.php create | reissue PROFILE_ID" . PHP_EOL);
+    if ($command !== 'reissue' || $argc !== 3 || !$id) {
+        fwrite(STDERR, "Usage: php app/accounts.php reissue PROFILE_ID" . PHP_EOL);
         exit(1);
     }
     try {
-        issueAccessCode(openAccountDatabase(), $command === 'create' ? null : $id);
+        resetAccountPin(openAccountDatabase(), $id);
     } catch (Throwable $error) {
         fwrite(STDERR, $error->getMessage() . PHP_EOL);
         exit(1);

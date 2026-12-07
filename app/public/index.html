@@ -8,13 +8,14 @@
   <title>CrateHop · Music discovery</title>
   <link rel="icon" href="cratehop.png" type="image/png" sizes="96x96">
   <link rel="preconnect" href="https://widget.deezer.com">
+  <link rel="preconnect" href="https://api.deezer.com" crossorigin>
   <link rel="preconnect" href="https://cdn-assets.dzcdn.net" crossorigin>
   <link rel="preconnect" href="https://cdnt-preview.dzcdn.net" crossorigin>
   <link rel="preconnect" href="https://cdn-images.dzcdn.net">
-  <link rel="stylesheet" href="style.css">
-  <script defer src="catalogue.js"></script>
-  <script defer src="discovery.js"></script>
-  <script defer src="app.js"></script>
+  <link rel="stylesheet" href="style.css?v=1.2.1">
+  <script defer src="catalogue.js?v=1.2.0"></script>
+  <script defer src="discovery.js?v=1.2.0"></script>
+  <script defer src="app.js?v=1.2.2"></script>
 </head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -35,26 +36,33 @@
   <div class="shell" id="shell">
     <header class="topbar">
       <div class="brand"><img class="brand-icon" src="cratehop.png" width="38" height="38" alt=""><span>Crate<span class="brand-accent">Hop</span></span></div>
-      <nav class="navigation" aria-label="Main navigation">
+      <nav id="app-navigation" class="navigation" aria-label="Main navigation" hidden>
         <button id="discover" aria-current="page"><svg><use href="#icon-compass"/></svg>Discover</button>
         <button id="library"><svg><use href="#icon-heart"/></svg>Favorites <span id="count" hidden>0</span></button>
       </nav>
-      <div class="preferences">
-        <button id="account" class="quiet icon-button" type="button" aria-haspopup="dialog" aria-controls="account-dialog" hidden>Sign in</button>
+      <div id="app-preferences" class="preferences" hidden>
+        <button id="account" class="quiet icon-button" type="button" aria-haspopup="dialog" aria-controls="account-dialog">Account</button>
         <button id="format" class="quiet icon-button" type="button" aria-pressed="false" title="Phone view"><svg><use href="#icon-phone"/></svg><span>Phone view</span></button>
         <button id="theme" class="quiet icon-button" type="button" aria-label="Switch to light theme" title="Switch to light theme"><svg><use href="#icon-sun"/></svg></button>
       </div>
     </header>
-    <dialog id="account-dialog" aria-labelledby="account-title">
+    <dialog id="account-dialog" aria-labelledby="account-title" closedby="none">
       <div class="listening-header">
         <h2 id="account-title">Sign in</h2>
-        <form method="dialog"><button class="quiet icon-button" type="submit" id="close-account" aria-label="Close account"><svg aria-hidden="true"><use href="#icon-x"/></svg></button></form>
+        <form method="dialog"><button class="quiet icon-button" type="submit" id="close-account" aria-label="Close account" hidden><svg aria-hidden="true"><use href="#icon-x"/></svg></button></form>
       </div>
+      <p id="account-intro">Sign in or create an account to discover music and save your favorites.</p>
       <form id="account-login">
-        <label for="access-code">Personal access code</label>
-        <input id="access-code" type="password" maxlength="64" required aria-describedby="account-status">
+        <label for="nickname">Nickname</label>
+        <input id="nickname" name="username" autocomplete="username" autocapitalize="none" spellcheck="false"
+          maxlength="24" pattern="[A-Za-z0-9_\-]{1,24}" title="Use 1 to 24 letters, numbers, underscores, or hyphens." required>
+        <label for="account-pin">4-digit PIN</label>
+        <input id="account-pin" name="password" type="password" inputmode="numeric" autocomplete="current-password"
+          minlength="4" maxlength="4" pattern="[0-9]{4}" required>
         <button class="primary" type="submit" id="sign-in">Sign in</button>
+        <button class="quiet" type="button" id="account-mode">Create an account</button>
       </form>
+      <p id="account-nickname" hidden></p>
       <div id="account-actions" hidden>
         <button class="quiet" type="button" id="sign-out">Sign out</button>
         <button class="quiet" type="button" id="retry-save" hidden>Retry saving</button>
@@ -62,7 +70,7 @@
       </div>
       <section id="study-settings" aria-labelledby="study-title" hidden>
         <h3 id="study-title">Discovery study</h3>
-        <p>Joining is optional. The team uses your study ID, tracks shown, reactions, and exploration changes to see how quickly people find music they like. You can leave and delete your study activity at any time. For questions, contact the team member who provided your access code.</p>
+        <p>Join the class study to use CrateHop. The team links tracks shown, reactions, and exploration changes to your study ID to measure how quickly people find music they like. You can leave at any time to delete your study activity and return to this screen. For questions, contact the CrateHop team.</p>
         <button id="study-toggle" class="quiet" type="button">Join study</button>
       </section>
       <p id="account-status" role="status" hidden></p>
@@ -76,9 +84,10 @@
       </form>
     </dialog>
     <main class="main">
-      <noscript>Enable JavaScript to browse tracks.</noscript>
+      <noscript>Enable JavaScript to sign in and browse tracks.</noscript>
+      <p id="session-check" role="status" hidden>Checking your session…</p>
       <p id="account-alert" role="status" hidden></p>
-      <section id="feed" aria-label="Music discovery">
+      <section id="feed" aria-label="Music discovery" hidden>
         <article id="card" hidden>
           <div class="deck">
             <div class="deck-heading"><span>Album cover</span><span>Preview · 30 sec</span></div>

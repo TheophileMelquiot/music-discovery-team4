@@ -278,10 +278,11 @@ h1 { margin: 0; font-size: clamp(2rem, 4.65vw, 4.15rem); font-weight: 700; lette
 .listening-header h2 { margin: 0; font-size: 1rem; }
 .listening-header h2 span { color: var(--muted); font-size: .85rem; font-weight: 600; }
 #account-login { display: grid; gap: 8px; }
-#access-code {
+#account-login input {
   min-width: 0; min-height: 44px; padding-inline: 10px;
-  border: 1px solid var(--line); border-radius: 5px; background: var(--base); color: var(--text);
+  border: 1px solid var(--line); border-radius: 5px; background: var(--base); color: var(--text); font: inherit;
 }
+#account-nickname { margin: 0 0 10px; overflow-wrap: anywhere; }
 #account-actions, .reset-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 #study-settings { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
 #study-settings h3 { margin: 0; font-size: .95rem; }

@@ -1,39 +1,230 @@
 {
-  "checkedAt": "2026-12-01T14:39:28+00:00",
-  "target": 1000,
-  "validated": 1000,
+  "checkedAt": "2026-12-02T15:04:44+00:00",
+  "target": 2500,
+  "validated": 2500,
+  "reused": 1000,
   "legacy": 24,
-  "albums": 173,
-  "albumSeeds": 198,
+  "albums": 236,
+  "albumSeeds": 278,
   "genres": {
-    "Electronic": 142,
-    "Pop": 170,
-    "Rock": 150,
-    "Instrumental": 77,
-    "Hip-hop": 134,
-    "Soul": 90,
-    "Jazz": 86,
-    "World music": 151
+    "Electronic": 387,
+    "Pop": 384,
+    "Rock": 341,
+    "Instrumental": 191,
+    "Hip-hop": 365,
+    "Soul": 274,
+    "Jazz": 207,
+    "World music": 351
   },
-  "artists": 179,
-  "withIsrc": 1000,
+  "artists": 221,
+  "withIsrc": 2500,
   "bpm": {
     "AcousticBrainz": 6,
-    "Deezer": 463,
-    "absent": 528,
+    "Deezer": 1219,
+    "absent": 1272,
     "librosa (audio CC BY 4.0)": 3
   },
   "rhythm": {
     "AcousticBrainz": 16,
-    "absent": 981,
+    "absent": 2481,
     "librosa (audio CC BY 4.0)": 3
   },
-  "rejectedCount": 1,
-  "reviewCount": 26,
+  "rejectedCount": 39,
+  "reviewCount": 46,
   "rejected": [
     {
       "deezerId": 1209489412,
       "title": "Monde Nouveau",
+      "reason": "recording already included"
+    },
+    {
+      "deezerId": 797333922,
+      "title": "holy terrain",
+      "reason": "recording already included"
+    },
+    {
+      "deezerId": 4328887422,
+      "title": "Rêve",
+      "reason": "recording already included"
+    },
+    {
+      "deezerId": 1366461802,
+      "title": "Le chanteur",
+      "reason": "recording already included"
+    },
+    {
+      "deezerId": 754376272,
+      "title": "une minute",
+      "reason": "recording already included"
+    },
+    {
+      "deezerId": 14618313,
+      "title": "The Overload",
+      "reason": "recording already included"
+    },
+    {
+      "deezerId": 7653823,
+      "title": "Fembot",
+      "reason": "recording already included"
+    },
+    {
+      "deezerId": 957756,
+      "title": "The Modern Age",
+      "reason": "recording already included"
+    },
+    {
+      "deezerId": 1257797232,
+      "title": "Posing For Cars",
+      "reason": "recording already included"
+    },
+    {
+      "deezerId": 3136001561,
+      "title": "El Cantante",
+      "reason": "recording already included"
+    },
+    {
+      "deezerId": 797333952,
+      "title": "mirrored heart",
+      "reason": "recording already included"
+    },
+    {
+      "deezerId": 4328887402,
+      "title": "Si mi caballero",
+      "reason": "recording already included"
+    },
+    {
+      "deezerId": 1366461782,
+      "title": "Cœur",
+      "reason": "recording already included"
+    },
+    {
+      "deezerId": 754376232,
+      "title": "pourquoi la mort te fait peur",
+      "reason": "recording already included"
+    },
+    {
+      "deezerId": 14618311,
+      "title": "Seen and Not Seen",
+      "reason": "recording already included"
+    },
+    {
+      "deezerId": 7653824,
+      "title": "Don't Fucking Tell Me What To Do",
+      "reason": "recording already included"
+    },
+    {
+      "deezerId": 958108,
+      "title": "Barely Legal",
+      "reason": "recording already included"
+    },
+    {
+      "deezerId": 1257797202,
+      "title": "Savage Good Boy",
+      "reason": "recording already included"
+    },
+    {
+      "deezerId": 797333962,
+      "title": "daybed",
+      "reason": "recording already included"
+    },
+    {
+      "deezerId": 4328887372,
+      "title": "Oui je dis adieu",
+      "reason": "recording already included"
+    },
+    {
+      "deezerId": 1366461872,
+      "title": "Bandit",
+      "reason": "recording already included"
+    },
+    {
+      "deezerId": 754376242,
+      "title": "la lumière",
+      "reason": "recording already included"
+    },
+    {
+      "deezerId": 7653831,
+      "title": "None Of Dem",
+      "reason": "recording already included"
+    },
+    {
+      "deezerId": 958114,
+      "title": "Take It Or Leave It",
+      "reason": "recording already included"
+    },
+    {
+      "deezerId": 1257797222,
+      "title": "Tactics",
+      "reason": "recording already included"
+    },
+    {
+      "deezerId": 4328887352,
+      "title": "Le martien",
+      "reason": "recording already included"
+    },
+    {
+      "deezerId": 1366461862,
+      "title": "La place",
+      "reason": "recording already included"
+    },
+    {
+      "deezerId": 754376262,
+      "title": "saphir",
+      "reason": "recording already included"
+    },
+    {
+      "deezerId": 7653835,
+      "title": "Get Myself Together",
+      "reason": "recording already included"
+    },
+    {
+      "deezerId": 957764,
+      "title": "New York City Cops",
+      "reason": "recording already included"
+    },
+    {
+      "deezerId": 1257797192,
+      "title": "Sit",
+      "reason": "recording already included"
+    },
+    {
+      "deezerId": 4328887392,
+      "title": "La maison",
+      "reason": "recording already included"
+    },
+    {
+      "deezerId": 1366461882,
+      "title": "Au revoir",
+      "reason": "recording already included"
+    },
+    {
+      "deezerId": 754376282,
+      "title": "chapelle",
+      "reason": "recording already included"
+    },
+    {
+      "deezerId": 7653833,
+      "title": "U Should Know Better",
+      "reason": "recording already included"
+    },
+    {
+      "deezerId": 898473,
+      "title": "Alone, Together",
+      "reason": "recording already included"
+    },
+    {
+      "deezerId": 3136001571,
+      "title": "Bandolera",
+      "reason": "recording already included"
+    },
+    {
+      "deezerId": 4328887412,
+      "title": "Bâti mon nid",
+      "reason": "recording already included"
+    },
+    {
+      "deezerId": 7653837,
+      "title": "Stars 4-Ever",
       "reason": "recording already included"
     }
   ],
@@ -134,6 +325,11 @@
       "reason": "album not found or edition unavailable"
     },
     {
+      "artist": "John Coltrane",
+      "album": "Crescent",
+      "reason": "album not found or edition unavailable"
+    },
+    {
       "artist": "Nicholas Britell",
       "album": "Moonlight",
       "reason": "album not found or edition unavailable"
@@ -141,6 +337,11 @@
     {
       "artist": "Papa Wemba",
       "album": "Emotion",
+      "reason": "album not found or edition unavailable"
+    },
+    {
+      "artist": "Max Richter",
+      "album": "The Leftovers: Season 1",
       "reason": "album not found or edition unavailable"
     },
     {
@@ -154,8 +355,48 @@
       "reason": "album not found or edition unavailable"
     },
     {
+      "artist": "Brian Eno",
+      "album": "Apollo: Atmospheres And Soundtracks",
+      "reason": "album not found or edition unavailable"
+    },
+    {
       "artist": "Alice In Chains",
       "album": "Dirt",
+      "reason": "album not found or edition unavailable"
+    },
+    {
+      "artist": "Roy Ayers Ubiquity",
+      "album": "Everybody Loves The Sunshine",
+      "reason": "album not found or edition unavailable"
+    },
+    {
+      "artist": "Oxmo Puccino",
+      "album": "Opéra Puccino",
+      "reason": "album not found or edition unavailable"
+    },
+    {
+      "artist": "Jóhann Jóhannsson",
+      "album": "Arrival",
+      "reason": "album not found or edition unavailable"
+    },
+    {
+      "artist": "113",
+      "album": "Les Princes de la Ville",
+      "reason": "album not found or edition unavailable"
+    },
+    {
+      "artist": "Jon Brion",
+      "album": "Eternal Sunshine of the Spotless Mind",
+      "reason": "album not found or edition unavailable"
+    },
+    {
+      "artist": "Ali Farka Touré & Toumani Diabaté",
+      "album": "In the Heart of the Moon",
+      "reason": "album not found or edition unavailable"
+    },
+    {
+      "artist": "France Gall",
+      "album": "Babacar",
       "reason": "album not found or edition unavailable"
     },
     {
@@ -164,8 +405,58 @@
       "reason": "album not found or edition unavailable"
     },
     {
+      "artist": "The Rolling Stones",
+      "album": "Sticky Fingers",
+      "reason": "album not found or edition unavailable"
+    },
+    {
+      "artist": "RJD2",
+      "album": "Deadringer",
+      "reason": "album not found or edition unavailable"
+    },
+    {
+      "artist": "Gilberto Gil",
+      "album": "Expresso 2222",
+      "reason": "album not found or edition unavailable"
+    },
+    {
+      "artist": "Alan Braxe",
+      "album": "The Upper Cuts",
+      "reason": "album not found or edition unavailable"
+    },
+    {
+      "artist": "Celia Cruz & Johnny Pacheco",
+      "album": "Celia & Johnny",
+      "reason": "album not found or edition unavailable"
+    },
+    {
+      "artist": "Joy Division",
+      "album": "Unknown Pleasures",
+      "reason": "album not found or edition unavailable"
+    },
+    {
+      "artist": "Ride",
+      "album": "Nowhere",
+      "reason": "album not found or edition unavailable"
+    },
+    {
       "deezerId": 1133394242,
       "title": "The Girl From Ipanema",
+      "reason": "title, artist, and version already encountered"
+    },
+    {
+      "deezerId": 1133394282,
+      "title": "Corcovado (Quiet Nights Of Quiet Stars)",
+      "reason": "title, artist, and version already encountered"
+    },
+    {
+      "deezerId": 3129756,
+      "title": "(Exchange)",
+      "reason": "title, artist, and version already encountered"
+    },
+    {
+      "deezerId": 13164801,
+      "title": "...Til The Cops Come Knockin' (Remastered 2021)",
       "reason": "title, artist, and version already encountered"
     }
   ]

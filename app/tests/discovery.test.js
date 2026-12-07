@@ -10,10 +10,14 @@ const song = (id, genre, subgenre = genre, options = {}) => ({ id, genre, subgen
 const sample = [song("a", "jazz"), song("b", "rock"), song("c", "jazz", "jazz", { artist: "a" }), song("d", "rock")];
 assert.equal(pickNext(sample, { a: 1 }, ["a"], 0, 0).id, "c");
 assert.equal(pickNext(sample, { a: 1 }, ["a"], 4, 0).id, "b");
-assert.equal(pickNext(sample, {}, ["a"], 2, 0).id, "b");
+assert.equal(rankNext(sample, {}, ["a"], 2, 0, "rhythm", () => 0.99).track.id, "b");
+assert.equal(rankNext(sample, {}, ["a"], 2, 0, "rhythm", () => 0).track.id, "d");
+assert.equal(rankNext(sample, {}, [], 2, 0, "rhythm", () => 0).requested, null);
+assert.equal(rankNext(sample, { a: 1 }, ["a"], 0, 0, "rhythm", () => 0).track.id, "c");
 assert.equal(pickNext(sample, { a: 1 }, ["a", "b", "d"], 4, 0).id, "c");
 assert.equal(pickNext(sample, { a: 1 }, ["b", "c", "d"], 4, 0), null);
-assert.equal(pickNext(sample, {}, ["a"], 2, 0), pickNext(sample, { a: 0 }, ["a"], 2, 0));
+assert.equal(rankNext(sample, {}, ["a"], 2, 0, "rhythm", () => 0).track,
+  rankNext(sample, { a: 0 }, ["a"], 2, 0, "rhythm", () => 0).track);
 
 // The profile likes both main genres. Unexplored subgenres remain reachable.
 const cadence = [song("initial", "Jazz", "JAZZ MODAL"), song("initial-rock", "Rock", "INDIE ROCK")];
@@ -52,7 +56,7 @@ assert.equal(profileMatch(null, steady), 0);
 assert.equal(profileMatch(steady, syncopated), 0);
 assert.equal(profileMatch(steady, steady), 1);
 
-assert.equal(catalogue.length, 1000);
+assert.equal(catalogue.length, 2500);
 assert.equal(report.validated, catalogue.length);
 assert.deepEqual(catalogue.slice(0, 24).map(track => [track.id, track.deezerId]), legacy.map(track => [track.id, track.deezerId]));
 assert.equal(new Set(catalogue.map(track => track.id)).size, catalogue.length);
@@ -114,4 +118,4 @@ for (const variant of ["metadata", "bpm", "rhythm"]) {
     cadence: `${matches}/${selections}`, p95Ms: elapsed[Math.floor(elapsed.length * 0.95)].toFixed(2) });
 }
 console.table(benchmark);
-console.log("Verified the catalog, ranking, half/double-tempo matching, and cadence on 1,000 tracks.");
+console.log("Verified 2,500 tracks, randomized starters, ranking, half/double-tempo matching, and cadence.");

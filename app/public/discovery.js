@@ -38,7 +38,7 @@ function profileMatch(first, second) {
   return firstPower && secondPower ? overlap / Math.sqrt(firstPower * secondPower) : 0;
 }
 
-function rankNext(tracks, votes, seen, level, slot, variant = "rhythm") {
+function rankNext(tracks, votes, seen, level, slot, variant = "rhythm", random = Math.random) {
   const heard = new Set(seen), recent = new Set(seen.slice(-5));
   const genreVote = new Map(), subgenreVote = new Map(), moodVote = new Map(), artistVote = new Map();
   const genreVisits = new Map(), subgenreVisits = new Map(), artistVisits = new Map(), artistRecent = new Set();
@@ -89,6 +89,7 @@ function rankNext(tracks, votes, seen, level, slot, variant = "rhythm") {
   const requested = hasVotes ? schedules[level][slot % 4] : null;
   let best = null;
   let bestScore = -Infinity;
+  let ties = 0;
   for (const track of tracks) {
     if (votes[track.id] || heard.has(track.id)) continue;
     const { artist, genre, subgenre, mood } = tagsOf(track);
@@ -111,6 +112,11 @@ function rankNext(tracks, votes, seen, level, slot, variant = "rhythm") {
     if (!best || (matched && !best.matched) || (matched === best.matched && score > bestScore)) {
       best = { track, requested, adventure: Boolean(adventure), matched };
       bestScore = score;
+      ties = 1;
+    } else if (requested === null && score === bestScore) {
+      // Sample equally among the best starter tracks while preserving exposure balance.
+      ties++;
+      if (random() < 1 / ties) best = { track, requested, adventure: Boolean(adventure), matched };
     }
   }
   return best;
