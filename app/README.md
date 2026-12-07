@@ -1,6 +1,6 @@
 # CrateHop
 
-CrateHop is a web app for exploring **2,500 tracks**, playing 30-second previews, and saving favorites. The pilot is designed for up to 15 people in France, with a €0 budget and no music account to connect. [Pilot scope](../docs/project/web-application-plan.md)
+CrateHop is a web app for exploring **2,500 tracks**, playing 30-second previews, and saving favorites. The pilot is designed for up to 15 people in France, with a €0 budget and no music account to connect.
 
 ## Run the app
 
@@ -104,4 +104,4 @@ On December 1, 2026, all four actions started the 29.99-second previews automati
 
 ## Physical phone test and next steps
 
-Open the deployed HTTPS pilot link on a physical phone in a private browsing window. Verify sign-in and study enrollment, then check autoplay with the player collapsed, playback after a swipe or vote, and manual playback through **Deezer**. Replay a favorite and check that sound stops when you return to the list. Repeat over mobile data. Record the device, browser version, and perceived delay. [Build plan](../docs/project/build-plan.md)
+Open the deployed HTTPS pilot link on a physical phone in a private browsing window. Verify sign-in and study enrollment, then check autoplay with the player collapsed, playback after a swipe or vote, and manual playback through **Deezer**. Replay a favorite and check that sound stops when you return to the list. Repeat over mobile data. Record the device, browser version, and perceived delay.
